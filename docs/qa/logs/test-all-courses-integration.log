@@ -1,0 +1,7 @@
+
+> test:all-courses:integration
+> node tests/all-course-optimization.integration.test.mjs
+
+day-lodging: baseline=3 resulting=3 attempts=3 accepted=3 statuses=signature:adopted,focus:replaced,discovery:replaced
+overnight: baseline=3 resulting=3 attempts=3 accepted=3 statuses=signature:adopted,focus:replaced,discovery:adopted
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.

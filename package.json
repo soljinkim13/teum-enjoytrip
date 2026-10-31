@@ -1,0 +1,26 @@
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "test": "node tests/dev2.test.js && node js/features/explore/placeNormalizer.test.mjs && node tests/integration.test.js && node tests/auth-preference.test.js && node tests/food-balance.test.mjs && npm run test:three-courses",
+    "test:dev2": "node tests/dev2.test.js",
+    "test:dev1": "node js/features/explore/placeNormalizer.test.mjs",
+    "test:integration": "node tests/integration.test.js",
+    "check": "node scripts/integration-check.mjs && npm test",
+    "smoke:kakao": "node scripts/kakao-smoke.mjs",
+    "smoke:tour": "node scripts/tourapi-smoke.mjs",
+    "test:auth-preference": "node tests/auth-preference.test.js",
+    "test:food-balance": "node tests/food-balance.test.mjs",
+    "dev:java": "node scripts/dev-with-java.mjs",
+    "java:server": "node scripts/java-only.mjs",
+    "smoke:runtime": "node scripts/runtime-smoke.mjs",
+    "test:algorithm": "bash algorithm-java/test.sh",
+    "test:algorithm:integration": "node tests/java-algorithm.integration.test.mjs",
+    "test:all-courses:integration": "node tests/all-course-optimization.integration.test.mjs",
+    "bench:algorithm": "node scripts/algorithm-benchmark.mjs",
+    "test:three-courses": "node tests/three-courses.test.mjs",
+    "test:all-courses:matrix": "node tests/all-course-matrix.integration.test.mjs",
+    "dev:tomcat": "node scripts/run-tomcat.mjs"
+  }
+}

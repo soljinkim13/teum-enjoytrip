@@ -1,0 +1,5 @@
+demo.gif dimension (1080, 675) frames 60
+demo.gif size 783940 sha256 e9fc2a9f7272361b
+merged_mobile.gif dimension (390, 844) frames 52
+merged_mobile.gif size 179579 sha256 ebd012436c9777db
+PASS: README media paths valid, GIFs checked

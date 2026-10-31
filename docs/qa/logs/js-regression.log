@@ -1,0 +1,201 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> check
+> node scripts/integration-check.mjs && npm test
+
+PASS syntax: 116 JS/MJS files
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> test
+> node tests/dev2.test.js && node js/features/explore/placeNormalizer.test.mjs && node tests/integration.test.js && node tests/auth-preference.test.js && node tests/food-balance.test.mjs && npm run test:three-courses
+
+seoul day plans [
+  {
+    type: 'slow',
+    places: [ '덕수궁 돌담길', '청계천 산책로', '서울시립미술관', '정동 작은식탁' ],
+    end: '2026-10-02T09:36:00.000Z',
+    travel: 51
+  },
+  {
+    type: 'full',
+    places: [ '덕수궁 돌담길', '서울공예박물관', '돈의문박물관마을', '정동 작은식탁' ],
+    end: '2026-10-02T09:34:00.000Z',
+    travel: 58
+  },
+  {
+    type: 'random',
+    places: [ '인사동 쌈지길', '을지로 소품상점', '안국 디저트룸', '을지로 노포식당' ],
+    end: '2026-10-02T09:31:00.000Z',
+    travel: 69
+  }
+]
+gwangju 5h plans [
+  {
+    type: 'slow',
+    places: [ '국립아시아문화전당', '5·18민주광장', '동명동 골목 산책', '금남로 작은식당' ],
+    end: '2026-10-02T09:40:00.000Z'
+  },
+  {
+    type: 'full',
+    places: [ '국립아시아문화전당', '양림동 역사문화마을', '사직공원 전망대', '금남로 작은식당' ],
+    end: '2026-10-02T09:34:00.000Z'
+  },
+  {
+    type: 'random',
+    places: [ '광주천 산책길', '동명동 느린카페', '충장로 거리', '동명동 로컬키친' ],
+    end: '2026-10-02T09:29:00.000Z'
+  }
+]
+gwangju overnight plans [
+  {
+    type: 'slow',
+    days: [ 1, 2 ],
+    lodging: '광주 동구 시티 스테이',
+    end: '2026-10-03T05:45:00.000Z'
+  },
+  {
+    type: 'full',
+    days: [ 1, 2 ],
+    lodging: '광주 동구 시티 스테이',
+    end: '2026-10-03T06:34:00.000Z'
+  },
+  {
+    type: 'random',
+    days: [ 1, 2 ],
+    lodging: '광주 동구 시티 스테이',
+    end: '2026-10-03T05:28:00.000Z'
+  }
+]
+DEV2 domain tests passed
+placeNormalizer fixtures: PASS
+Integration preference/provider tests passed
+Auth + preference + trip ownership tests passed
+Food balance regression PASS: original-case baseline=3, Java-offline=3, no-core rejected, no-forced-meal=3
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> test:three-courses
+> node tests/three-courses.test.mjs
+
+Three-course regression PASS: 104 city/time examples; no duplicate place sets and constraints respected
+[
+  {
+    "city": "서울 시청",
+    "hour": 10,
+    "duration": 2.5,
+    "courses": [
+      {
+        "strategy": "signature",
+        "places": [
+          "서울시립미술관",
+          "정동 작은식탁"
+        ],
+        "recovery": {
+          "reducedSafetyBuffer": true,
+          "originalSafetyBufferMin": 18
+        }
+      },
+      {
+        "strategy": "focus",
+        "places": [
+          "서울시립미술관",
+          "을지로 노포식당"
+        ],
+        "recovery": {
+          "alternativePlaces": true
+        }
+      },
+      {
+        "strategy": "discovery",
+        "places": [
+          "청계천 산책로",
+          "정동 작은식탁"
+        ],
+        "recovery": null
+      }
+    ]
+  },
+  {
+    "city": "서울 시청",
+    "hour": 11,
+    "duration": 8,
+    "courses": [
+      {
+        "strategy": "signature",
+        "places": [
+          "정동 작은식탁",
+          "서울시립미술관",
+          "서울공예박물관",
+          "돈의문박물관마을",
+          "덕수궁 돌담길",
+          "을지로 노포식당"
+        ],
+        "recovery": null
+      },
+      {
+        "strategy": "focus",
+        "places": [
+          "서울시립미술관",
+          "정동 작은식탁",
+          "서울공예박물관",
+          "청계천 산책로",
+          "인사동 쌈지길",
+          "안국 디저트룸",
+          "을지로 노포식당"
+        ],
+        "recovery": null
+      },
+      {
+        "strategy": "discovery",
+        "places": [
+          "서울공예박물관",
+          "정동 작은식탁",
+          "돈의문박물관마을",
+          "덕수궁 돌담길",
+          "청계천 산책로",
+          "인사동 쌈지길",
+          "을지로 노포식당"
+        ],
+        "recovery": {
+          "alternativePlaces": true
+        }
+      }
+    ]
+  },
+  {
+    "city": "광주 문화전당",
+    "hour": 13,
+    "duration": 6,
+    "courses": [
+      {
+        "strategy": "signature",
+        "places": [
+          "금남로 작은식당",
+          "국립아시아문화전당",
+          "5·18민주광장",
+          "동명동 로컬키친"
+        ],
+        "recovery": null
+      },
+      {
+        "strategy": "focus",
+        "places": [
+          "금남로 작은식당",
+          "국립아시아문화전당",
+          "충장로 거리",
+          "동명동 로컬키친"
+        ],
+        "recovery": null
+      },
+      {
+        "strategy": "discovery",
+        "places": [
+          "금남로 작은식당",
+          "동명동 골목 산책",
+          "동명동 느린카페",
+          "동명동 로컬키친"
+        ],
+        "recovery": null
+      }
+    ]
+  }
+]

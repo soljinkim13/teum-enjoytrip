@@ -1,0 +1,6 @@
+{"2optInitialTravel":10.0,"greedyUtility":93.8,"2optFinalTravel":8.0,"exactUtility":136.2,"beamUtility":136.2,"description":"Synthetic five-place comparison; not live API","beamWithinExact":true,"nearestTravel":8.0,"beamExpandedStates":25}
+{"expandedStates":9,"twoOptNanos":115776,"beamWidth":1,"beamNanos":67482,"bestUtility":93.8}
+{"expandedStates":25,"twoOptNanos":216382,"beamWidth":5,"beamNanos":420484,"bestUtility":136.2}
+{"expandedStates":25,"twoOptNanos":399568,"beamWidth":10,"beamNanos":552777,"bestUtility":136.2}
+{"expandedStates":25,"twoOptNanos":464700,"beamWidth":20,"beamNanos":263420,"bestUtility":136.2}
+{"expandedStates":25,"twoOptNanos":150569,"beamWidth":50,"beamNanos":470173,"bestUtility":136.2}

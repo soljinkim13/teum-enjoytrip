@@ -1,0 +1,16 @@
+js/config/keys.local.js
+.env.local
+.DS_Store
+
+web-backend/target/
+web-backend/.settings/
+web-backend/.classpath
+web-backend/.project
+
+# API keys: keep private
+.env*
+!.env.example
+**/keys.local.js
+
+algorithm-java/build/
+node_modules/

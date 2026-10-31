@@ -1,0 +1,16 @@
+PASS http://localhost:4173 / seoul-forest.webp: HTTP 200, 273912 bytes, image/webp
+PASS http://localhost:4173 / gyeongbokgung.webp: HTTP 200, 144148 bytes, image/webp
+PASS http://localhost:4173 / bukchon.webp: HTTP 200, 331280 bytes, image/webp
+PASS http://localhost:4173 / seoul-river.webp: HTTP 200, 124456 bytes, image/webp
+PASS http://localhost:4173 / food.webp: HTTP 200, 293314 bytes, image/webp
+PASS http://localhost:4173 / coffee.webp: HTTP 200, 149686 bytes, image/webp
+PASS http://localhost:4173 / stay.webp: HTTP 200, 199298 bytes, image/webp
+PASS http://localhost:4173 / credits.htm: HTTP 200, 3565 bytes, text/html; charset=utf-8
+PASS http://localhost:8080/teum / seoul-forest.webp: HTTP 200, 273912 bytes, image/webp
+PASS http://localhost:8080/teum / gyeongbokgung.webp: HTTP 200, 144148 bytes, image/webp
+PASS http://localhost:8080/teum / bukchon.webp: HTTP 200, 331280 bytes, image/webp
+PASS http://localhost:8080/teum / seoul-river.webp: HTTP 200, 124456 bytes, image/webp
+PASS http://localhost:8080/teum / food.webp: HTTP 200, 293314 bytes, image/webp
+PASS http://localhost:8080/teum / coffee.webp: HTTP 200, 149686 bytes, image/webp
+PASS http://localhost:8080/teum / stay.webp: HTTP 200, 199298 bytes, image/webp
+PASS http://localhost:8080/teum / credits.htm: HTTP 200, 3565 bytes, text/html

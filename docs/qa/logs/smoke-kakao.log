@@ -1,0 +1,13 @@
+
+> smoke:kakao
+> node scripts/kakao-smoke.mjs
+
+TEUM Kakao smoke test: http://localhost:4173
+PASS  REST API key — local proxy detected
+PASS  Address geocode — 서울 중구 세종대로 110 (37.566370776634, 126.977918351844)
+PASS  Keyword place search — 서울특별시청 (37.56682420267543, 126.978652258823)
+PASS  Reverse geocode — 서울특별시 중구 세종대로 110
+PASS  Public transit route — 21 min
+PASS  Walking route — 28 min / 1730 m
+PASS  Car route — 8 min / 1651 m
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.

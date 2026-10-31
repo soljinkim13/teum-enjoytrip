@@ -1,0 +1,6 @@
+
+> test:algorithm:integration
+> node tests/java-algorithm.integration.test.mjs
+
+Java integration PASS: day-adopted=1/3, overnight-attempted=3, fallback PASS
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.

@@ -1,0 +1,571 @@
+{
+  "method": "62 TourAPI mock places, EstimatedRouteProvider. Java Beam/2-opt with real revalidation against estimated mocked provider, not live Kakao.",
+  "timestamp": "2026-10-15",
+  "cases": [
+    {
+      "area": "서울",
+      "hours": 2.5,
+      "baseline": [
+        {
+          "strategy": "signature",
+          "places": 2,
+          "travelMin": 30,
+          "preferenceScore": 1,
+          "placeIds": [
+            "p20",
+            "p16"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "focus",
+          "places": 2,
+          "travelMin": 29,
+          "preferenceScore": 1,
+          "placeIds": [
+            "p20",
+            "p22"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "discovery",
+          "places": 2,
+          "travelMin": 38,
+          "preferenceScore": 1,
+          "placeIds": [
+            "p21",
+            "p08"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        }
+      ],
+      "optimized": [
+        {
+          "strategy": "signature",
+          "places": 2,
+          "travelMin": 29,
+          "preferenceScore": 1,
+          "placeIds": [
+            "p20",
+            "p22"
+          ],
+          "javaChosen": true,
+          "qualityDelta": 0.4,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "focus",
+          "places": 2,
+          "travelMin": 30,
+          "preferenceScore": 1,
+          "placeIds": [
+            "p20",
+            "p16"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "discovery",
+          "places": 2,
+          "travelMin": 39,
+          "preferenceScore": 1,
+          "placeIds": [
+            "p15",
+            "p19"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        }
+      ],
+      "javaAdopted": 1
+    },
+    {
+      "area": "서울",
+      "hours": 5,
+      "baseline": [
+        {
+          "strategy": "signature",
+          "places": 3,
+          "travelMin": 41,
+          "preferenceScore": 1.5,
+          "placeIds": [
+            "p20",
+            "p16",
+            "p22"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "focus",
+          "places": 4,
+          "travelMin": 59,
+          "preferenceScore": 2,
+          "placeIds": [
+            "p20",
+            "p16",
+            "p22",
+            "p15"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "discovery",
+          "places": 4,
+          "travelMin": 62,
+          "preferenceScore": 2,
+          "placeIds": [
+            "p19",
+            "p08",
+            "p24",
+            "p25"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        }
+      ],
+      "optimized": [
+        {
+          "strategy": "signature",
+          "places": 4,
+          "travelMin": 52,
+          "preferenceScore": 2,
+          "placeIds": [
+            "p16",
+            "p20",
+            "p22",
+            "p19"
+          ],
+          "javaChosen": true,
+          "qualityDelta": 45.6,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "focus",
+          "places": 4,
+          "travelMin": 58,
+          "preferenceScore": 2,
+          "placeIds": [
+            "p20",
+            "p15",
+            "p08",
+            "p21"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "discovery",
+          "places": 3,
+          "travelMin": 51,
+          "preferenceScore": 1.5,
+          "placeIds": [
+            "p25",
+            "p18",
+            "p24"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        }
+      ],
+      "javaAdopted": 1
+    },
+    {
+      "area": "서울",
+      "hours": 8,
+      "baseline": [
+        {
+          "strategy": "signature",
+          "places": 4,
+          "travelMin": 59,
+          "preferenceScore": 2,
+          "placeIds": [
+            "p20",
+            "p16",
+            "p22",
+            "p15"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "focus",
+          "places": 4,
+          "travelMin": 58,
+          "preferenceScore": 2,
+          "placeIds": [
+            "p20",
+            "p08",
+            "p19",
+            "p21"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "discovery",
+          "places": 4,
+          "travelMin": 62,
+          "preferenceScore": 2,
+          "placeIds": [
+            "p25",
+            "p18",
+            "p24",
+            "p20"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        }
+      ],
+      "optimized": [
+        {
+          "strategy": "signature",
+          "places": 4,
+          "travelMin": 52,
+          "preferenceScore": 2,
+          "placeIds": [
+            "p16",
+            "p20",
+            "p22",
+            "p19"
+          ],
+          "javaChosen": true,
+          "qualityDelta": 2.8,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "focus",
+          "places": 4,
+          "travelMin": 58,
+          "preferenceScore": 2,
+          "placeIds": [
+            "p20",
+            "p15",
+            "p08",
+            "p21"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "discovery",
+          "places": 3,
+          "travelMin": 51,
+          "preferenceScore": 1.5,
+          "placeIds": [
+            "p25",
+            "p18",
+            "p24"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        }
+      ],
+      "javaAdopted": 1
+    },
+    {
+      "area": "광주",
+      "hours": 2.5,
+      "baseline": [
+        {
+          "strategy": "signature",
+          "places": 2,
+          "travelMin": 26,
+          "preferenceScore": 1,
+          "placeIds": [
+            "g01",
+            "g02"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "focus",
+          "places": 2,
+          "travelMin": 30,
+          "preferenceScore": 1,
+          "placeIds": [
+            "g01",
+            "g06"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "discovery",
+          "places": 2,
+          "travelMin": 35,
+          "preferenceScore": 1,
+          "placeIds": [
+            "g18",
+            "g10"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        }
+      ],
+      "optimized": [
+        {
+          "strategy": "signature",
+          "places": 2,
+          "travelMin": 26,
+          "preferenceScore": 1,
+          "placeIds": [
+            "g01",
+            "g02"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "focus",
+          "places": 2,
+          "travelMin": 30,
+          "preferenceScore": 1,
+          "placeIds": [
+            "g01",
+            "g06"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "discovery",
+          "places": 2,
+          "travelMin": 35,
+          "preferenceScore": 1,
+          "placeIds": [
+            "g07",
+            "g17"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        }
+      ],
+      "javaAdopted": 0
+    },
+    {
+      "area": "광주",
+      "hours": 5,
+      "baseline": [
+        {
+          "strategy": "signature",
+          "places": 3,
+          "travelMin": 39,
+          "preferenceScore": 1.5,
+          "placeIds": [
+            "g01",
+            "g02",
+            "g06"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "focus",
+          "places": 4,
+          "travelMin": 54,
+          "preferenceScore": 2,
+          "placeIds": [
+            "g01",
+            "g02",
+            "g06",
+            "g07"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "discovery",
+          "places": 4,
+          "travelMin": 56,
+          "preferenceScore": 2,
+          "placeIds": [
+            "g17",
+            "g10",
+            "g04",
+            "g05"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        }
+      ],
+      "optimized": [
+        {
+          "strategy": "signature",
+          "places": 4,
+          "travelMin": 48,
+          "preferenceScore": 2,
+          "placeIds": [
+            "g01",
+            "g02",
+            "g06",
+            "g04"
+          ],
+          "javaChosen": true,
+          "qualityDelta": 34.4,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "focus",
+          "places": 4,
+          "travelMin": 51,
+          "preferenceScore": 2,
+          "placeIds": [
+            "g01",
+            "g02",
+            "g07",
+            "g10"
+          ],
+          "javaChosen": true,
+          "qualityDelta": 1.2,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "discovery",
+          "places": 4,
+          "travelMin": 51,
+          "preferenceScore": 2,
+          "placeIds": [
+            "g01",
+            "g02",
+            "g17",
+            "g10"
+          ],
+          "javaChosen": true,
+          "qualityDelta": 38.8,
+          "meetsDeadline": true
+        }
+      ],
+      "javaAdopted": 3
+    },
+    {
+      "area": "광주",
+      "hours": 8,
+      "baseline": [
+        {
+          "strategy": "signature",
+          "places": 4,
+          "travelMin": 54,
+          "preferenceScore": 2,
+          "placeIds": [
+            "g01",
+            "g02",
+            "g06",
+            "g07"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "focus",
+          "places": 4,
+          "travelMin": 52,
+          "preferenceScore": 2,
+          "placeIds": [
+            "g01",
+            "g10",
+            "g17",
+            "g18"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "discovery",
+          "places": 4,
+          "travelMin": 55,
+          "preferenceScore": 2,
+          "placeIds": [
+            "g05",
+            "g03",
+            "g04",
+            "g01"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        }
+      ],
+      "optimized": [
+        {
+          "strategy": "signature",
+          "places": 4,
+          "travelMin": 51,
+          "preferenceScore": 2,
+          "placeIds": [
+            "g01",
+            "g02",
+            "g07",
+            "g10"
+          ],
+          "javaChosen": true,
+          "qualityDelta": 1.2,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "focus",
+          "places": 4,
+          "travelMin": 55,
+          "preferenceScore": 2,
+          "placeIds": [
+            "g01",
+            "g06",
+            "g17",
+            "g18"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        },
+        {
+          "strategy": "discovery",
+          "places": 3,
+          "travelMin": 47,
+          "preferenceScore": 1.5,
+          "placeIds": [
+            "g05",
+            "g03",
+            "g04"
+          ],
+          "javaChosen": false,
+          "qualityDelta": null,
+          "meetsDeadline": true
+        }
+      ],
+      "javaAdopted": 1
+    }
+  ]
+}

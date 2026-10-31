@@ -1,0 +1,53 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------------< com.teum:ROOT >----------------------------
+[INFO] Building TEUM Servlet JSP Backend 1.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ ROOT ---
+[INFO] Deleting /workspace/scratch/9ea58a5b2766/work/TEUM/web-backend/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ ROOT ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ ROOT ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 27 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ROOT ---
+[INFO] skip non existing resourceDirectory /workspace/scratch/9ea58a5b2766/work/TEUM/web-backend/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ ROOT ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ ROOT ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit.JUnit3Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.teum.BackendSelfTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.teum.BackendSelfTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- war:3.4.0:war (default-war) @ ROOT ---
+[INFO] Packaging webapp
+[INFO] Assembling webapp [ROOT] in [/workspace/scratch/9ea58a5b2766/work/TEUM/web-backend/target/ROOT]
+[INFO] Processing war project
+[INFO] Copying webapp webResources [/workspace/scratch/9ea58a5b2766/work/TEUM/web-backend/..] to [/workspace/scratch/9ea58a5b2766/work/TEUM/web-backend/target/ROOT]
+[INFO] Copying webapp resources [/workspace/scratch/9ea58a5b2766/work/TEUM/web-backend/src/main/webapp]
+[INFO] Building war: /workspace/scratch/9ea58a5b2766/work/TEUM/web-backend/target/ROOT.war
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.362 s
+[INFO] Finished at: 2026-10-31T09:57:09+08:00
+[INFO] ------------------------------------------------------------------------
+
+MAVEN_EXIT_CODE=0
