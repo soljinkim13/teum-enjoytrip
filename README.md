@@ -1,15 +1,3 @@
-> **실제 사진 적용:** 서울숲·경복궁·북촌 및 음식·카페·숙소 사진을 로컬에 포함했습니다. [사진 출처](docs/PHOTO_CREDITS.md)
-
-> **실행·QA 갱신:** [QA 보고서](docs/qa/QA_REPORT.md) · [파일 구조와 정리 내역](docs/PROJECT_STRUCTURE.md)
-
-> **실행 안내 (v1.3.1):** API 키 발급 → VS Code Node 실행 → Java 추천 → Tomcat/MySQL 실제 저장까지
-> [docs/RUN_IN_VSCODE_v1.3.1.md](docs/RUN_IN_VSCODE_v1.3.1.md)를 먼저 확인하세요.
->
-> 비밀키는 프로젝트 루트 `.env.local`에만 입력하며 Git에 올리지 않습니다.
-
-> **2026-10-30 Web(Backend) 고도화:** Servlet/JSP MVC + 회원·여행 저장 기능은 [`web-backend/README.md`](web-backend/README.md)에서 실행 방법을 확인하세요. 기존 Node.js 데모와 알고리즘은 그대로 보존했습니다.
-
-> **2026-10-15 코스 3안 복구:** `수정본_시작하기.md`와 `docs/three-courses/QA_REPORT.md` 참조. 104개 서울·광주 Mock 시간대에서 3개의 유효하고 구별되는 코스 생성 검증.
 
 <div align="center">
 
