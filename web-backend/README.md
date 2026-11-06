@@ -1,4 +1,4 @@
-> **Windows VS Code 통합 실행:** 프로젝트 루트 `docs/RUN_IN_VSCODE_v1.3.1.md`를 따르세요.
+> **권장 실행:** [프로젝트 실행 안내](../README.md#실행)와 [DB 초기화 안내](../docs/DATABASE.md)를 참고하세요.
 > **현재 DB 통합 안내:** [구조·초기 데이터·실행·검증](../docs/DATABASE.md). MySQL `ssafy_trip`, 관광지 50,915건과 회원·취향·일정을 관리합니다.
 > `scripts/run-tomcat.ps1`은 `.env.local`의 환경변수를 현재 Tomcat 프로세스에 주입하고 `teum.war`를 배포합니다.
 

@@ -17,3 +17,14 @@ node_modules/
 __pycache__/
 *.pyc
 .taste-skill/
+.local-notes/
+
+# Generated reports and retired project artifacts (kept locally when needed)
+docs/qa/
+docs/history/
+docs/algorithm-pjt/
+docs/all-courses/
+docs/food-balance/
+docs/three-courses/
+assets/demo/
+web-backend/src/main/webapp/assets/demo/

@@ -1,7 +1,0 @@
-Java tests PASS: 5 viable proposals; constrained=6; expansions=55
-{"exactUtility":136.2,"2optFinalTravel":8.0,"greedyUtility":93.8,"2optInitialTravel":10.0,"beamExpandedStates":25,"nearestTravel":8.0,"beamWithinExact":true,"description":"Synthetic five-place comparison; not live API","beamUtility":136.2}
-{"beamWidth":1,"twoOptNanos":131516,"expandedStates":9,"bestUtility":93.8,"beamNanos":152297}
-{"beamWidth":5,"twoOptNanos":139888,"expandedStates":25,"bestUtility":136.2,"beamNanos":504440}
-{"beamWidth":10,"twoOptNanos":144535,"expandedStates":25,"bestUtility":136.2,"beamNanos":475477}
-{"beamWidth":20,"twoOptNanos":128462,"expandedStates":25,"bestUtility":136.2,"beamNanos":558571}
-{"beamWidth":50,"twoOptNanos":234649,"expandedStates":25,"bestUtility":136.2,"beamNanos":420786}

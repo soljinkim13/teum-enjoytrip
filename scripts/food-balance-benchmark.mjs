@@ -1,4 +1,5 @@
-import {writeFile} from 'node:fs/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {dirname} from 'node:path';
 import {generatePlans} from '../js/features/recommendation/generatePlans.js';
 import {EstimatedRouteProvider} from '../js/api/kakaoRoute.js';
 import {isMeal,isCore} from '../js/features/recommendation/mealPolicy.js';
@@ -24,6 +25,7 @@ for(const mode of ['java_off','java_on']) {
 }
 const data={dataset:'Synthetic 12 food and 10 tourist attractions, Seoul 10:30-14:00, EstimatedRouteProvider. Not live TourAPI/Kakao.',
   originalBaseline:{java_off:'3 / 3 plans were food-only; all three had three restaurants; original source reproduction /mnt/data/_teum_food_rootcause_repro.mjs'},result};
-const path='docs/food-balance/before-after.json';
+const path='web-backend/target/qa/food-balance.json';
+await mkdir(dirname(path),{recursive:true});
 await writeFile(path,JSON.stringify(data,null,2)+'\n');
 console.log(`Food balance comparison saved to ${path}: ${JSON.stringify(result.map((r)=>({mode:r.mode,plans:r.plans.length,foodOnly:r.plans.filter((p)=>p.core===0).length,javaAdopted:r.javaAdopted})))}`);

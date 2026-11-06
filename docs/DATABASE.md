@@ -106,10 +106,10 @@ npm test
 npm run test:db-adapter
 .\scripts\test-db.ps1
 python -X utf8 scripts/build-war.py
-python -X utf8 web-backend/qa/live-db-flow.py --tomcat-home "C:/ssafy/apache-tomcat-11.0.27"
+python -X utf8 web-backend/qa/live-db-flow.py --tomcat-home "C:/ssafy/apache-tomcat-11.0.27" --port 18081
 ```
 
-실제 MySQL 통합 테스트는 UUID 기반 전용 계정을 생성하고 정리한다. HTTP 검증은 프로젝트 `target/tomcat-db-qa`에 격리된 CATALINA_BASE를 만들고 127.0.0.1:18080에서 Tomcat을 실행·종료한다. 설치된 Tomcat의 conf/webapps는 변경하지 않는다.
+실제 MySQL 통합 테스트는 UUID 기반 전용 계정을 생성하고 정리한다. HTTP 검증은 프로젝트 `target/tomcat-db-qa`에 격리된 CATALINA_BASE를 만들고 127.0.0.1:18081에서 Tomcat을 실행·종료한다. 설치된 Tomcat의 conf/webapps는 변경하지 않는다.
 
 2026-11-06 검증 결과:
 
@@ -120,4 +120,4 @@ python -X utf8 web-backend/qa/live-db-flow.py --tomcat-home "C:/ssafy/apache-tom
 - 브라우저: 서울/강남구 관광지·음식점 조회, 상세 화면, 회원가입, 취향 저장, 마이페이지 새로고침 후 복원 확인.
 - 외부 지도·실시간 이동 경로·TourAPI 보완 성공·비밀번호 재설정 메일 발송은 이번 DB 검증 범위에서 확인하지 않았다. 메일 기능에는 기존 Resend 설정이 필요하다.
 
-브라우저 검증 화면: [취향 복원 화면](database-mypage-verified.png).
+브라우저 검증 화면: [취향 복원 화면](database-mypage-verified.jpg).

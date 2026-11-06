@@ -1,11 +1,12 @@
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { mockPlaceProvider } from '../js/mocks/tourApi.mock.js';
 import { EstimatedRouteProvider } from '../js/api/kakaoRoute.js';
 import { generatePlans } from '../js/features/recommendation/generatePlans.js';
 import { scorePlacePreference } from '../js/features/preferences/preferenceScoring.js';
 const endpoint=process.env.TEUM_ALGORITHM_ENDPOINT || 'http://127.0.0.1:4173/api/algorithm/optimize';
 const args=process.argv.slice(2);
-const outfile=args[0]||'docs/algorithm-pjt/benchmark_results.json';
+const outfile=args[0]||'web-backend/target/qa/algorithm-benchmark.json';
 const places=[
   {name:'서울',origin:{source:'manual',label:'서울시청',lat:37.5665,lng:126.9780}},
   {name:'광주',origin:{source:'manual',label:'광주 ACC',lat:35.1466,lng:126.9199}},
@@ -32,5 +33,6 @@ for(const area of places) for(const hours of [2.5,5,8]) {
 }
 const out={method:'62 TourAPI mock places, EstimatedRouteProvider. Java Beam/2-opt with real revalidation against estimated mocked provider, not live Kakao.',
   timestamp:'2026-10-15',cases};
+await mkdir(dirname(outfile), { recursive: true });
 await writeFile(outfile,JSON.stringify(out,null,2)+'\n');
 console.log(`Recorded ${cases.length} experiments, ${cases.reduce((n,x)=>n+x.javaAdopted,0)} Java-adopted plans; ${outfile}`);

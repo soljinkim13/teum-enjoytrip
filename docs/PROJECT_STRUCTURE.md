@@ -1,19 +1,20 @@
-# 프로젝트 구조와 정리 내역
+# 프로젝트 구조
 
-- 루트 HTML, `js/`, `css/`, `assets/`: Node 개발 서버와 WAR가 공유하는 프런트 원본.
-- `algorithm-java/`: Java Beam Search + 2-opt 추천 엔진.
-- `web-backend/src/main/java/`: Servlet, Service, Repository, 보안 코드.
-- `web-backend/src/main/webapp/WEB-INF/views/`: UTF-8 JSP 뷰. 루트 HTML 수정 시 대응 JSP도 수정한다.
-- `web-backend/src/main/resources/db/schema.sql`: MySQL 테이블 정의.
-- `tests/`, `web-backend/qa/`: 회귀 테스트와 실제 Tomcat HTTP 검증.
-- `assets/demo/`: README의 실행 GIF 두 개와 실제 브라우저 PNG.
-- `docs/qa/`: 이번 QA 결과, 원시 검사 결과, 비밀값을 제거한 실행 로그.
-- `docs/history/`: 이전 버전 QA 기록.
+| 경로 | 역할 |
+|---|---|
+| `web-backend/src/main/java/com/teum/controller/` | HTTP 요청과 응답 |
+| `web-backend/src/main/java/com/teum/service/` | 입력 검증·업무 규칙 |
+| `web-backend/src/main/java/com/teum/repository/jdbc/` | MySQL SQL 실행 |
+| `web-backend/src/main/java/com/teum/repository/memory/` | DB 없이 수행하는 서비스 테스트 |
+| `web-backend/src/main/webapp/WEB-INF/views/` | Servlet이 전달하는 JSP 화면 |
+| `web-backend/src/main/resources/db/schema.sql` | 테이블·키·제약조건·인덱스 |
+| `js/`, `css/`, `assets/` | 루트 HTML과 WAR가 공유하는 화면 자산 |
+| `algorithm-java/` | 별도 Java 추천 서버 |
+| `scripts/` | 실행·초기화·검증 스크립트 |
+| `tests/`, `web-backend/src/test/`, `web-backend/qa/` | 자동 테스트 |
 
-## 제거·통합
+루트 HTML은 Node 데모용이며 JSP는 실제 Tomcat 화면이다. 둘의 화면 구조를 변경할 때에는 대응 파일을 함께 수정한다. Maven과 대체 WAR 빌더는 루트의 공통 JavaScript·CSS·이미지를 WAR에 포함한다.
 
-참조되지 않는 과거 화면 모음 `image.zip`, 정적 시안 `design-preview/`, 중간 DEV1 인수인계 문서, 깨진 파일명의 옛 시작 안내, 불필요한 `.gitkeep`을 제거했다. `#Uxxxx`로 남아 있던 알고리즘 문서 파일명은 한글로 복구했다.
+환경 설정은 `.env.local`에 보관한다. 빌드 결과와 테스트 출력은 `web-backend/target/` 또는 `algorithm-java/build/`에 생성되며 Git에서 제외된다.
 
-백엔드 내부의 중복 `js/`, `css/`, `assets/images/` 원본을 제거했다. Maven WAR의 `webResources`가 프로젝트 루트 원본을 가져온다. README GIF는 인수인계 기준에 따라 루트와 백엔드 배포 자산 경로의 두 사본을 동일하게 유지한다. JSP는 실제 Servlet 뷰이므로 유지했다.
-
-최종 ZIP에는 `.env.local`, API 키, `node_modules`, Maven `target`, Java `build`, 서버 설치 파일, 테스트 계정 DB를 넣지 않는다. 키 입력은 `.env.example`을 복사한 `.env.local`에서 수행한다.
+[실행 안내](../README.md) · [DB 구조와 ERD](DATABASE.md)

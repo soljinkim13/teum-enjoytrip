@@ -9,7 +9,7 @@ async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes:true });
   const out = [];
   for (const entry of entries) {
-    if (['node_modules','.git','target','.taste-skill'].includes(entry.name)) continue;
+    if (['node_modules','.git','target','.taste-skill','.local-notes'].includes(entry.name)) continue;
     const full = join(dir, entry.name);
     if (entry.isDirectory()) out.push(...await walk(full));
     else out.push(full);

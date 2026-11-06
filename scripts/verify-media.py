@@ -1,39 +1,42 @@
 #!/usr/bin/env python3
-"""Run from the TEUM project directory after Work replaces GIFs: python ../03_매체_검증.py --check-replaced"""
-import hashlib, pathlib, re, sys
-root = pathlib.Path.cwd()
-if not (root / 'README.md').is_file() and (root/'TEUM'/'README.md').is_file(): root = root/'TEUM'
-readme = root/'README.md'
-if not readme.is_file(): sys.exit('README.md not found; run in TEUM folder')
-md=readme.read_text(encoding='utf-8')
-old = {'demo.gif': '0129c7bed8d4a9b5ed498043f579c2e4b8681451a71230fa358f22b32fb7352f', 'merged_mobile.gif': '571fe9c8135ff627ca1016d85413cbc98d4d685b2a15030ed78900d2eec3ed2f'}
-fail=[]
-for name in ('demo.gif','merged_mobile.gif'):
-    rel=f'./assets/demo/{name}'
-    path=root/'assets'/'demo'/name
-    war=root/'web-backend'/'src'/'main'/'webapp'/'assets'/'demo'/name
-    if rel not in md: fail.append('README missing ref: '+rel)
-    if not path.is_file(): fail.append('missing '+str(path));continue
-    data=path.read_bytes()
-    if data[:6] not in (b'GIF87a',b'GIF89a'):fail.append('not gif: '+name)
-    # Frame count via Pillow when available (optional)
-    try:
-        from PIL import Image
-        with Image.open(path) as img:
-            frames=getattr(img,'n_frames',1)
-            if frames<2:fail.append('not animated: '+name)
-            print(name,'dimension',img.size,'frames',frames)
-    except ImportError: print(name,'Pillow unavailable: unable to check frames')
-    newhash=hashlib.sha256(data).hexdigest()
-    if '--check-replaced' in sys.argv and old[name]==newhash:fail.append('still original GIF: '+name)
-    if war.is_file() and hashlib.sha256(war.read_bytes()).hexdigest()!=newhash:fail.append('web-backend GIF differs: '+name)
-    print(name,'size',len(data),'sha256',newhash[:16])
-for match in re.finditer(r'!\[[^]]*\]\((\.?/?assets/[^)]+)\)',md):
-    dest=match.group(1).removeprefix('./')
-    if not (root/dest).exists():fail.append('missing README media path: '+dest)
-if (root/'.env.local').exists(): fail.append('SECURITY: .env.local present; never include it in deliverable')
-if fail:
-    print('FAIL:')
-    for x in fail:print('-',x)
+"""Check local links and screenshots in the current project documentation."""
+from pathlib import Path
+import re
+import subprocess
+import sys
+from urllib.parse import unquote, urlsplit
+
+root = Path(__file__).resolve().parents[1]
+documents = [root / name for name in (
+    'README.md', 'docs/DESIGN.md', 'docs/DATABASE.md',
+    'docs/PROJECT_STRUCTURE.md', 'docs/web-backend/04_QA.md',
+)]
+failures = []
+checked = 0
+for document in documents:
+    markdown = document.read_text(encoding='utf-8')
+    markdown = re.sub(r'```.*?```', '', markdown, flags=re.S)
+    for match in re.finditer(r'!?\[[^\]]*\]\((<[^>]+>|[^\s)]+)(?:\s+"[^"]*")?\)', markdown):
+        target = match.group(1).strip('<>')
+        url = urlsplit(target)
+        if url.scheme or url.netloc or not url.path:
+            continue
+        destination = (document.parent / unquote(url.path)).resolve()
+        if not destination.is_relative_to(root):
+            failures.append(f'{document.relative_to(root)}: outside project: {target}')
+        elif not destination.exists():
+            failures.append(f'{document.relative_to(root)}: missing: {target}')
+        elif destination.suffix.lower() in ('.jpg', '.jpeg', '.png'):
+            data = destination.read_bytes()
+            signature = bytes.fromhex('89504e470d0a1a0a') if destination.suffix.lower() == '.png' else bytes.fromhex('ffd8ff')
+            if not data.startswith(signature):
+                failures.append(f'{destination.relative_to(root)}: invalid image signature')
+        checked += 1
+
+tracked = subprocess.run(['git', 'ls-files', '-z'], cwd=root, check=True, capture_output=True).stdout.decode('utf-8').split(chr(0))
+if '.env.local' in tracked:
+    failures.append('.env.local must be excluded from Git')
+if failures:
+    print(chr(10).join(f'FAIL: {failure}' for failure in failures))
     sys.exit(1)
-print('PASS: README media paths valid, GIFs checked')
+print(f'PASS: {checked} local documentation links and media; .env.local excluded from Git')
