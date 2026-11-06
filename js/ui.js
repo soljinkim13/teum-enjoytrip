@@ -2,10 +2,12 @@
 // TEUM v2 — UI-only prototype interactions
 
 document.querySelectorAll('[data-segment]').forEach((button) => {
+  button.setAttribute('aria-pressed', String(button.classList.contains('active')));
   button.addEventListener('click', () => {
     const key = button.dataset.segment;
-    document.querySelectorAll(`[data-segment="${key}"]`).forEach((b) => b.classList.remove('active'));
+    document.querySelectorAll(`[data-segment="${key}"]`).forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
     button.classList.add('active');
+    button.setAttribute('aria-pressed','true');
   });
 });
 
@@ -17,7 +19,8 @@ document.querySelectorAll('[data-toggle]').forEach((button) => {
 });
 
 document.querySelectorAll('[data-mood]').forEach((button) => {
-  button.addEventListener('click', () => button.classList.toggle('active'));
+  button.setAttribute('aria-pressed',String(button.classList.contains('active')));
+  button.addEventListener('click', () => button.setAttribute('aria-pressed',String(button.classList.toggle('active'))));
 });
 
 document.querySelectorAll('[data-carousel]').forEach((carousel) => {

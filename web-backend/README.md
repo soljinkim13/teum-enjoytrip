@@ -1,4 +1,5 @@
 > **Windows VS Code 통합 실행:** 프로젝트 루트 `docs/RUN_IN_VSCODE_v1.3.1.md`를 따르세요.
+> **현재 DB 통합 안내:** [구조·초기 데이터·실행·검증](../docs/DATABASE.md). MySQL `ssafy_trip`, 관광지 50,915건과 회원·취향·일정을 관리합니다.
 > `scripts/run-tomcat.ps1`은 `.env.local`의 환경변수를 현재 Tomcat 프로세스에 주입하고 `teum.war`를 배포합니다.
 
 # TEUM Web(Backend) — Servlet / JSP MVC
@@ -39,7 +40,7 @@ Tomcat의 API 엔드포인트 `/api/algorithm/optimize`가 로컬 Java 알고리
 | 변수 | 기본값 | 기능 |
 |---|---|---|
 | `TEUM_STORAGE` | `memory` | `memory` 또는 `jdbc` |
-| `TEUM_DB_URL` | 없음 | `jdbc:mysql://localhost:3306/teum?useUnicode=true&characterEncoding=utf8` |
+| `TEUM_DB_URL` | 없음 | `jdbc:mysql://127.0.0.1:3306/ssafy_trip?useUnicode=true&characterEncoding=utf8` |
 | `TEUM_DB_USER` | 없음 | DB 계정 |
 | `TEUM_DB_PASSWORD` | 없음 | DB 비밀번호 |
 | `TOUR_API_KEY` | 없음 | 공공데이터포털 한국관광공사 API 서비스키(Decoding Key) |
@@ -54,10 +55,10 @@ Tomcat의 `setenv.sh`, STS 서버 실행 구성 또는 IDE 환경변수에 설�
 
 ### MySQL로 영속화하기
 
-1. `CREATE DATABASE teum CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
-2. `web-backend/src/main/resources/db/schema.sql`을 해당 DB에 실행합니다.
-3. `TEUM_STORAGE=jdbc`, `TEUM_DB_URL`, `TEUM_DB_USER`, `TEUM_DB_PASSWORD`를 설정합니다.
-4. Tomcat을 재시작한 뒤 가입, 로그인, 일정 저장, 서버 재시작 후 재조회를 확인합니다.
+1. `.env.local`에 `TEUM_STORAGE=jdbc`, `TEUM_DB_URL`, `TEUM_DB_USER`, `TEUM_DB_PASSWORD`를 설정합니다.
+2. 새 환경의 빈 DB에만 `python -X utf8 scripts/setup-db.py`를 실행합니다. 제공 덤프의 기본 경로가 다르면 `--dump`를 지정합니다.
+3. 이미 초기화한 DB는 `python -X utf8 scripts/setup-db.py --check`로 확인합니다. 기존 테이블은 자동 덮어쓰지 않습니다.
+4. Tomcat을 실행한 뒤 가입, 취향 설정, 일정 저장을 사용합니다.
 
 운영환경의 스키마 변경은 Flyway 등의 마이그레이션 툴 도입을 권장합니다. `memory` 데이터를 자동으로 JDBC로 이전하는 기능은 아직 구현하지 않았습니다.
 
@@ -96,9 +97,9 @@ Tomcat의 `setenv.sh`, STS 서버 실행 구성 또는 IDE 환경변수에 설�
 - 비밀번호 PBKDF2-HMAC-SHA256(310000회, 랜덤 salt), 원문 비밀번호/서버 키 클라이언트 저장 금지
 - 회원 탈퇴·비밀번호 변경에 현재 비밀번호 확인 요구
 - 비밀번호 찾기(F108): 20분 유효·일회용 URL 토큰(서버는 해시만 저장), 이메일 확인 후 변경을 구현. **Resend 발신자 도메인 및 HTTPS 환경변수를 실제로 설정해야 메일을 보낼 수 있음**. 외부 메일 발송 실검증은 미수행. 기존 브라우저 무인증 데모는 Servlet 모드에서 비활성화
-- `user_preferences`는 아직 브라우저 기반이며 향후 분리 확장을 위한 테이블 설계만 문서화
+- `user_preferences`와 `user_preference_categories`로 회원별 일반 취향과 카테고리 점수 9개를 관리합니다. Servlet 모드에서는 서버 API를 사용합니다.
 - 로그인 실패 횟수 제한, 이메일 인증(가입 시), DB 트랜잭션 경계 통합, HTTPS 설정 및 운영 보안 점검은 배포 전 추가 필요
-- 실제 Kakao/TourAPI 요청과 MySQL/Tomcat 실기동 테스트는 별도 환경에서 확인 필요
+- MySQL/Tomcat 실기동과 서버 재시작 후 영속성은 검증했습니다. 외부 Kakao/TourAPI 성공과 메일 발송은 이번 DB 검증에서 확인하지 않았습니다.
 
 ## 테스트
 
@@ -117,4 +118,4 @@ Maven/Tomcat/실제 DB가 없는 환경에서는 WAR 빌드 및 엔드투엔드 
 - `node tests/server-session-lifecycle.test.mjs`: 서버 세션 로그아웃 시 CSRF 캐시 초기화 검증
 - 자세한 검증 한계 및 명령어: `web-backend/qa/README.md`
 
-**이 버전의 전달 환경에는 Maven/Tomcat/MySQL과 외부 네트워크가 없어 실제 WAR 빌드·실기동 및 MySQL 영속성은 검증하지 못했습니다.** 위 스크립트를 STS/Tomcat 환경에서 실행하십시오.
+**2026-11-06 DB 통합 검증:** MySQL 8.0.46 JDBC 34개, Tomcat 11.0.27 HTTP·JSP·프로세스 재시작 후 영속성, 브라우저 가입·취향 저장·조회까지 확인했습니다. Maven이 PATH에 없는 환경에서는 JDK와 캐시된 의존성으로 WAR를 빌드했습니다. 상세 결과는 [DB 안내](../docs/DATABASE.md)를 참고하세요.

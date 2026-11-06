@@ -6,33 +6,39 @@
   <script>window.__TEUM_BACKEND__=true; window.__TEUM_CONTEXT__='<%= request.getContextPath() %>';</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8f2">
+  <meta name="theme-color" content="#dedad3">
   <title>틈 — 하루에 여행 하나쯤</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages/planner.css">
-  <link rel="stylesheet" href="css/taste-v13.css">
+  <link rel="stylesheet" href="css/design.css">
 </head>
-<body class="page">
+<body class="page home-page">
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="index.html" aria-label="틈 홈">틈</a>
-    <div class="header-spacer"></div>
+    <span class="brand-note">하루에 여행 하나쯤</span><div class="header-spacer"></div>
     <a class="header-link" href="explore.html">여행지 둘러보기</a>
     <a class="header-link" href="saved.html">저장한 틈</a>
     <a class="my-pill" href="mypage.html" aria-label="마이 페이지">MY</a>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="kicker">하루에 여행 하나쯤</p>
-        <h1>빈 하루에,<br>작은 여행을.</h1>
-        <p class="lead">출발지와 돌아올 시간을 정해 보세요. 이동 시간까지 고려해 당신에게 맞는 여행 코스를 찾아드려요.</p>
-
-        <form class="planner" id="plannerForm" aria-label="여행 조건" novalidate>
-          <p class="planner-title">이번 여행은 어디에서 시작할까요?</p>
+<main class="home-stage">
+  <div class="home-visual" aria-label="서울의 여행 풍경">
+    <div class="home-photos">
+      <img class="is-current" src="assets/images/photos/seoul-river.webp" alt="한강 너머로 보이는 여의도와 서울 하늘" width="1440" height="703" fetchpriority="high">
+      <img src="assets/images/photos/bukchon.webp" alt="북촌 한옥마을의 지붕과 골목" width="1440" height="960" loading="lazy">
+      <img src="assets/images/photos/gyeongbokgung.webp" alt="경복궁의 전각과 넓은 마당" width="1440" height="960" loading="lazy">
+    </div>
+    <div class="home-visual-caption"><span id="visualPlace">서울, 한강</span><span>가까운 곳에서 발견하는 하루</span></div>
+  </div>
+  <div class="home-reading">
+    <section class="home-intro" aria-labelledby="home-title">
+      <h1 id="home-title">하루의 틈을,<br>여행으로.</h1>
+      <p class="home-lead">출발지와 귀가 시간을 알려주세요.<br>그 사이에 다녀올 나만의 여행 일정을 찾습니다.</p>
+      <a class="home-jump" href="#plannerForm">내 일정 만들기</a>
+      <form class="planner" data-ui id="plannerForm" aria-label="여행 조건" novalidate>
+          <div class="time-window" aria-live="polite"><span>오늘의 여행 시간</span><strong id="timeWindow">5시간의 틈</strong></div>
           <div class="planner-grid">
             <div class="field">
               <span class="field-label">출발지</span>
@@ -64,7 +70,7 @@
 
           <div class="origin-picker" id="originPicker" aria-hidden="true">
             <div class="origin-picker-head">
-              <div><strong>출발지를 선택해 주세요</strong><span>GPS를 강제하지 않고 원하는 위치에서 시작할 수 있어요.</span></div>
+              <div><strong>출발지를 선택해 주세요</strong><span>어디에서 출발할지 골라주세요.</span></div>
               <button type="button" class="origin-close" id="closeOriginPicker" aria-label="출발지 선택 닫기">×</button>
             </div>
             <div class="origin-choice-grid">
@@ -82,47 +88,34 @@
               <label>경도<input type="number" step="any" id="manualLng" placeholder="126.9199"></label>
               <button type="button" class="manual-primary" id="applyCoordinates">좌표 적용</button>
             </div>
-            <p class="origin-help">주소 API가 응답하지 않아도 빠른 선택 또는 좌표 입력으로 계속 테스트할 수 있습니다.</p>
+            <p class="origin-help">빠른 위치를 선택하거나 위도와 경도를 직접 입력할 수 있어요.</p>
           </div>
           <p class="planner-status" id="plannerStatus" aria-live="polite"></p>
         </form>
-      </div>
-
-      <div class="hero-media">
-        <img src="assets/images/teum-route-map.svg" alt="서울숲에서 연무장길을 거쳐 성수까지 이어지는 여행 경로 예시 지도">
-        <div class="hero-photo-note"><span class="route-example-label">지도 예시 · 성수의 오후</span><strong>서울숲에서 골목까지</strong><span>14:00 출발 · 세 장소를 천천히 걷는 코스</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-head-copy">
-          <p class="kicker">여행을 고르는 방법</p>
-          <h2 class="section-title">같은 하루, 서로 다른 여행</h2>
-          <p class="section-copy">여유롭게 걷거나, 여러 곳을 둘러보거나. 시간을 쓰는 방식부터 골라 보세요.</p>
-        </div>
-        <p class="section-note">아래 일정은 화면을 보여주기 위한 예시입니다.</p>
-      </div>
-      <div class="postcard-grid" data-carousel>
-        <article class="postcard" data-plan="slow"><a class="postcard-link" href="#plannerForm" data-home-sample><div class="postcard-photo"><img src="assets/images/photos/seoul-forest.webp" alt="성수 서울숲 입구 실제 사진"><span class="plan-badge">여유로운 코스</span><span class="postmark"></span></div><div class="postcard-body"><div class="postcard-topline"><p class="postcard-label">코스 예시</p></div><h3 class="postcard-title">성수에서 천천히<br>보내는 오후</h3><div class="postcard-area">서울 · 성동구 · 성수</div><div class="paper-rule"></div><div class="time-row"><div class="time-block"><span class="time-label">Start</span><span class="time-value">14:00</span></div><div class="time-arrow"><span>→</span></div><div class="time-block"><span class="time-label">Return</span><span class="time-value">18:42</span></div></div><div class="fact-row"><span class="fact">4시간 42분</span><span class="fact">교통 약 ₩3,100</span></div><div class="route-title">이동 동선</div><p class="route-preview">서울숲 → 늦은 점심 → 조용한 카페</p><div class="postcard-foot"><span>장소 3 · 이동 58분</span><span class="card-cta">일정 보기 →</span></div></div></a></article>
-        <article class="postcard" data-plan="full"><a class="postcard-link" href="#plannerForm" data-home-sample><div class="postcard-photo"><img src="assets/images/photos/gyeongbokgung.webp" alt="종로 경복궁 실제 사진"><span class="plan-badge">촘촘한 코스</span><span class="postmark"></span></div><div class="postcard-body"><div class="postcard-topline"><p class="postcard-label">코스 예시</p></div><h3 class="postcard-title">종로를 가득 채우는<br>다섯 시간</h3><div class="postcard-area">서울 · 종로구</div><div class="paper-rule"></div><div class="time-row"><div class="time-block"><span class="time-label">Start</span><span class="time-value">14:00</span></div><div class="time-arrow"><span>→</span></div><div class="time-block"><span class="time-label">Return</span><span class="time-value">18:56</span></div></div><div class="fact-row"><span class="fact">4시간 56분</span><span class="fact">교통 약 ₩3,100</span></div><div class="route-title">이동 동선</div><p class="route-preview">전시 → 시장 → 궁 → 저녁 → 카페</p><div class="postcard-foot"><span>장소 5 · 이동 1시간 14분</span><span class="card-cta">일정 보기 →</span></div></div></a></article>
-        <article class="postcard" data-plan="random"><a class="postcard-link" href="#plannerForm" data-home-sample><div class="postcard-photo"><img src="assets/images/photos/bukchon.webp" alt="북촌 한옥마을 실제 사진"><span class="plan-badge">발견하는 코스</span><span class="postmark"></span></div><div class="postcard-body"><div class="postcard-topline"><p class="postcard-label">코스 예시</p><span class="theme-tag">오래된 서울</span></div><h3 class="postcard-title">골목을 따라 만나는<br>오래된 서울</h3><div class="postcard-area">서울 · 북촌</div><div class="paper-rule"></div><div class="time-row"><div class="time-block"><span class="time-label">Start</span><span class="time-value">14:00</span></div><div class="time-arrow"><span>→</span></div><div class="time-block"><span class="time-label">Return</span><span class="time-value">18:47</span></div></div><div class="fact-row"><span class="fact">4시간 47분</span><span class="fact">교통 약 ₩3,100</span></div><div class="route-title">이동 동선</div><p class="route-preview">골목 → 로컬 음식 → 문화공간 → 찻집</p><div class="postcard-foot"><span>장소 4 · 이동 1시간 3분</span><span class="card-cta">일정 보기 →</span></div></div></a></article>
-      </div>
-      <div class="carousel-indicator" data-indicator aria-hidden="true"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
-    </div>
-  </section>
-
-  <section class="section" id="explore">
-    <div class="container discovery">
-      <p class="kicker">여행지 둘러보기</p><h2 class="section-title">목적지가 정해지지 않았다면</h2><p class="section-copy">관광지와 음식점, 문화 공간을 먼저 둘러보세요. 한국관광공사 관광정보를 사용합니다.</p>
+    </section>
+    <section class="home-examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">이런 하루는 어때요</h2>
+      <p class="home-section-copy">서울의 세 동네에서 떠올린 코스 예시입니다.<br>내 여행은 위에서 입력한 조건으로 새로 만들어요.</p>
+      <article class="sample-route">
+        <a href="#plannerForm" data-home-sample><img src="assets/images/photos/seoul-forest.webp" alt="서울숲 입구" width="1440" height="812" loading="lazy"><div class="sample-info"><h3>성수에서 천천히</h3><p>서울숲 · 늦은 점심 · 조용한 카페</p><div><span>14:00 — 18:42</span><span>4시간 42분</span></div></div></a>
+      </article>
+      <article class="sample-route">
+        <a href="#plannerForm" data-home-sample><img src="assets/images/photos/gyeongbokgung.webp" alt="경복궁" width="1440" height="960" loading="lazy"><div class="sample-info"><h3>종로를 걷는 다섯 시간</h3><p>전시 · 시장 · 궁 · 저녁 · 카페</p><div><span>14:00 — 18:56</span><span>4시간 56분</span></div></div></a>
+      </article>
+      <article class="sample-route">
+        <a href="#plannerForm" data-home-sample><img src="assets/images/photos/bukchon.webp" alt="북촌 한옥마을" width="1440" height="960" loading="lazy"><div class="sample-info"><h3>북촌, 골목의 속도로</h3><p>골목 · 로컬 음식 · 문화 공간 · 찻집</p><div><span>14:00 — 18:47</span><span>4시간 47분</span></div></div></a>
+      </article>
+    </section>
+    <section class="home-discovery" id="explore" aria-labelledby="discovery-title">
+      <h2 id="discovery-title">장소부터 골라도 좋아요</h2>
+      <p class="home-section-copy">걷고 싶은 곳, 먹고 싶은 음식.<br>마음이 가는 여행지를 먼저 둘러보세요.</p>
       <div class="category-row"><button class="category">자연</button><button class="category">음식</button><button class="category">문화</button><button class="category">행사</button><button class="category">코스</button><button class="category">쇼핑</button></div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 <footer class="footer"><div class="container footer-inner"><span>TEUM · 하루에 여행 하나쯤.</span><span>나만의 여행 일정</span></div></footer>
 <script src="js/ui.js"></script>
+<script type="module" src="js/design.js"></script>
 <script type="module" src="js/pages/homePage.js"></script>
 <script type="module" src="js/integration/headerAuth.js"></script>
 <a class="photo-credit-link" href="assets/images/photos/credits.htm">사진 출처 및 이용 조건</a>

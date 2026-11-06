@@ -50,6 +50,19 @@ public final class ApiServlet extends HttpServlet {
     try{
       if(!"GET".equals(method))checkCsrf(req);
       Services service=Services.get();
+      if(path.equals("/regions")&&method.equals("GET")){write(res,200,service.places.regions());return;}
+      if(path.matches("/regions/[0-9]+/subregions")&&method.equals("GET")){write(res,200,service.places.subregions(path.split("/")[2]));return;}
+      if(path.equals("/places")&&method.equals("GET")){write(res,200,service.places.search(req.getParameterMap()));return;}
+      if(path.matches("/places/[0-9]+")&&method.equals("GET")){write(res,200,service.places.detail(path.substring(8)));return;}
+      if(path.equals("/users/me/preferences")){
+        String id=owner(req);service.users.get(id);
+        switch(method){
+          case "GET"->write(res,200,Collections.singletonMap("preference",service.preferences.get(id)));
+          case "POST"->write(res,200,service.preferences.save(id,body(req)));
+          case "DELETE"->{service.preferences.delete(id);write(res,200,Map.of("ok",true));}
+          default->write(res,405,object("error","METHOD_NOT_ALLOWED"));
+        }return;
+      }
       if(path.equals("/auth/session")&&method.equals("GET")){
         HttpSession session=req.getSession(true);String id=(String)session.getAttribute(UID);
         User user=null;if(id!=null){try{user=service.users.get(id);}catch(ServiceError e){session.removeAttribute(UID);}}
@@ -85,7 +98,7 @@ public final class ApiServlet extends HttpServlet {
       if(path.equals("/users/me")&&method.equals("DELETE")){
         String id=owner(req);var data=body(req);service.users.get(id);
         // Delete user first. FK ON DELETE CASCADE deletes trips in JDBC; in-memory data explicitly cleared.
-        service.users.delete(id,field(data,"currentPassword"));service.trips.deleteAll(id);req.getSession(false).invalidate();
+        service.users.delete(id,field(data,"currentPassword"));service.trips.deleteAll(id);service.preferences.delete(id);req.getSession(false).invalidate();
         write(res,200,Map.of("ok",true));return;
       }
       if(path.equals("/trips")&&method.equals("GET")){

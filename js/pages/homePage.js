@@ -8,7 +8,12 @@ import { validatePlannerInput } from '../features/planner/validation.js';
 import { savePlannerInput } from '../features/planner/plannerState.js';
 import { QUICK_ORIGINS, findQuickOrigin, toOrigin } from '../features/planner/locationCatalog.js';
 import { getCurrentUser } from '../core/authStorage.js';
-import { hasCompletedPreference } from '../features/preferences/preferenceStorage.js';
+import { hasCompletedPreference, loadUserPreference } from '../features/preferences/preferenceStorage.js';
+try { await loadUserPreference(getCurrentUser()?.id); }
+catch (error) {
+  document.querySelector('#plannerStatus').textContent = `취향 정보를 불러오지 못했습니다. ${error.message}`;
+  throw error;
+}
 
 const form = document.querySelector('#plannerForm');
 const originLabel = document.querySelector('#originLabel');
@@ -74,7 +79,7 @@ function activeTripSpan() {
 
 function updateTripSpanUI() {
   const overnight = activeTripSpan() === 'overnight';
-  returnFieldLabel.textContent = overnight ? 'Day 2 Return' : 'Return';
+  returnFieldLabel.textContent = overnight ? '다음 날 귀가' : '귀가 시간';
   if (overnight) {
     stayToggle.classList.add('active');
     stayToggle.setAttribute('aria-pressed', 'true');

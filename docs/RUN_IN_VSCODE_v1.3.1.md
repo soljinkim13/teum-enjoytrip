@@ -1,3 +1,5 @@
+> 현재 통합본의 권장 실행: `npm run dev:tomcat -- "C:/ssafy/apache-tomcat-11.0.27"`. 프로젝트 내부의 격리된 Tomcat과 18080 포트를 사용합니다. 접속: http://127.0.0.1:18080/teum/index.html. 아래 8080/PowerShell 직접 배포 안내는 이전 실행 방식입니다.
+
 # TEUM v1.3.1 — VS Code (Windows) 완전 실행 가이드
 
 이 가이드는 **실제 실행**을 기준으로 작성했습니다. 두 경로가 다릅니다.
@@ -107,31 +109,21 @@ npm run smoke:kakao
 
 ## B. 실제 백엔드: Tomcat 10.1 + MySQL
 
-### B-1. MySQL을 연결하려면 (권장)
+### B-1. MySQL 연결
 
-MySQL Server 8 설치 및 실행, MySQL Workbench 로그인 후 새 SQL 탭에서 실행:
+현재 DB 통합본은 `ssafy_trip`을 사용합니다. [DB 구조·초기화·검증 안내](DATABASE.md)를 참고하세요.
 
-```sql
-CREATE DATABASE IF NOT EXISTS teum CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER IF NOT EXISTS 'teum_app'@'localhost' IDENTIFIED BY '여기에_강력한_DB_비밀번호';
-GRANT SELECT, INSERT, UPDATE, DELETE ON teum.* TO 'teum_app'@'localhost';
-USE teum;
+`.env.local`에서 `TEUM_STORAGE=jdbc`, `TEUM_DB_URL`, `TEUM_DB_USER`, `TEUM_DB_PASSWORD`를 설정합니다. API 키가 이미 있다면 그대로 유지하세요.
+
+```powershell
+# 새 환경의 빈 DB에만 초기 적재 (기존 테이블이 있으면 중단)
+python -X utf8 scripts/setup-db.py --dump "C:/자료/SSAFY_TRIP_Dump.sql"
+
+# 현재 PC는 이미 초기화되어 있으므로 확인만 실행
+python -X utf8 scripts/setup-db.py --check
 ```
 
-이후 **`web-backend/src/main/resources/db/schema.sql`의 전체 SQL을 실행**합니다. 테이블 `users`, `trips`, `trip_stops`, `password_reset_tokens`가 생성되어야 합니다. 위 DB 비밀번호 문자열은 본인 값으로 바꾸고 공유하지 마세요.
-
-`.env.local`에서:
-
-```dotenv
-TEUM_STORAGE=jdbc
-TEUM_DB_URL=jdbc:mysql://localhost:3306/teum?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Seoul
-TEUM_DB_USER=teum_app
-TEUM_DB_PASSWORD=여기에_설정한_DB_비밀번호
-```
-
-추가한 값은 기존의 3개 API 키 아래에 입력합니다. **URL의 `&` 문자는 그대로 유지**합니다.
-
-MySQL 없이 서버 기능부터 확인하려면 `TEUM_STORAGE=memory`를 유지하세요. 서버 재시작 시 회원과 여행 일정이 사라집니다.
+지역·관광지 조회는 DB를 사용하며, 취향·회원·일정은 서버에 저장됩니다. `TEUM_STORAGE=memory`는 서버 재시작 시 데이터를 잃는 테스트 모드이고, 관광지 DB API는 503을 반환합니다.
 
 ### B-2. Tomcat 빌드 및 실행
 
@@ -151,7 +143,7 @@ npm run java:server
 .\scripts\run-tomcat.ps1 -TomcatHome "C:\tools\apache-tomcat-10.1.x"
 ```
 
-스크립트가 `.env.local`을 현재 Tomcat 프로세스의 환경변수로 주입하고, `mvn -f web-backend/pom.xml clean package`를 수행하여 `web-backend/target/ROOT.war`를 생성합니다. 이를 `Tomcat/webapps/teum.war`로 복사한 다음 `catalina.bat run`으로 실행합니다.
+스크립트가 `.env.local`을 현재 Tomcat 프로세스의 환경변수로 주입하고, Maven 또는 로컬 캐시 JAR를 사용하는 `scripts/build-war.py`로 빌드하여 `web-backend/target/ROOT.war`를 생성합니다. 이를 `Tomcat/webapps/teum.war`로 복사한 다음 `catalina.bat run`으로 실행합니다.
 
 **실제 주소:** `http://localhost:8080/teum/index.html`
 

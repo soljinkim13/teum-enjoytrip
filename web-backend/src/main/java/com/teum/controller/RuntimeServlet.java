@@ -8,6 +8,7 @@ import java.util.*;
 public final class RuntimeServlet extends HttpServlet {
   protected void doGet(HttpServletRequest req,HttpServletResponse res)throws IOException{
     var data=new LinkedHashMap<String,Object>();data.put("backendMode",true);
+    data.put("placeDataSource","database");data.put("storageMode",System.getenv().getOrDefault("TEUM_STORAGE","memory"));
     data.put("kakaoApiProxyBaseUrl",req.getContextPath()+"/api/kakao");
     data.put("tourApiProxyBaseUrl",req.getContextPath()+"/api/external/tour");
     data.put("hasTourApiKey",System.getenv("TOUR_API_KEY")!=null&&!System.getenv("TOUR_API_KEY").isBlank());

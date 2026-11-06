@@ -6,18 +6,18 @@
   <script>window.__TEUM_BACKEND__=true; window.__TEUM_CONTEXT__='<%= request.getContextPath() %>';</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8f2">
+  <meta name="theme-color" content="#dedad3">
   <title>마이페이지 — 틈</title>
   <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages/auth.css">
-  <link rel="stylesheet" href="css/taste-v13.css">
+  <link rel="stylesheet" href="css/design.css">
 </head>
 <body class="page auth-page" data-auth-page="mypage">
 <header class="site-header"><div class="container header-inner"><a class="logo" href="index.html" aria-label="틈 홈">틈</a><div class="header-spacer"></div><a class="header-link" href="explore.html">여행지 둘러보기</a><button class="header-logout" id="header-logout" type="button">로그아웃</button><span class="my-pill">MY</span></div></header>
-<main class="auth-main mypage-main"><div class="container">
-  <section class="auth-required" id="auth-required" hidden><p class="kicker">My teum</p><h1>로그인이 필요해요.</h1><p>회원 정보를 확인하려면 먼저 로그인해주세요.</p><a class="auth-primary inline" href="login.html?next=mypage">로그인하기 →</a></section>
+<main class="auth-main mypage-main"><div class="container"><h1 class="account-title">마이페이지</h1>
+  <section class="auth-required" id="auth-required" hidden><p class="kicker">My teum</p><h2>로그인이 필요해요.</h2><p>회원 정보를 확인하려면 먼저 로그인해주세요.</p><a class="auth-primary inline" href="login.html?next=mypage">로그인하기 →</a></section>
   <div class="mypage-grid" id="mypage-content" hidden>
-    <section class="profile-postcard"><p class="auth-card-label">MY POSTCARD</p><div class="profile-avatar" id="profile-avatar">T</div><h1 id="profile-name"></h1><p id="profile-email"></p><div class="profile-stamp">TEUM<br>MEMBER</div></section>
+    <section class="profile-postcard"><p class="auth-card-label">MY POSTCARD</p><div class="profile-avatar" id="profile-avatar">T</div><h2 id="profile-name"></h2><p id="profile-email"></p><div class="profile-stamp">TEUM<br>MEMBER</div></section>
     <section class="auth-card profile-editor"><p class="auth-card-label">PROFILE</p><h2>회원정보</h2><form id="profile-form"><label class="auth-field">닉네임<input id="profile-nickname" type="text" required></label><label class="auth-field">이메일<input id="profile-email-input" type="email" required></label><p class="form-message" id="profile-message"></p><button class="auth-primary" type="submit">수정 저장</button></form><div class="account-actions"><button type="button" data-bs-toggle="modal" data-bs-target="#passwordModal">비밀번호 변경</button><button class="danger-link" type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">회원 탈퇴</button></div></section>
     <section class="auth-card preference-editor"><p class="auth-card-label">TRAVEL TASTE</p><h2>여행 취향</h2><div id="preference-summary" class="preference-summary"><p>여행 취향을 불러오는 중입니다.</p></div></section>
   </div>

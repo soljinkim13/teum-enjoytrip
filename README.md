@@ -18,6 +18,9 @@
 
 </div>
 
+> **DB 연동 (2026-11-06):** Tomcat 모드에서 MySQL `ssafy_trip`을 사용합니다. 관광지 50,915건, 회원·취향·일정 저장과 실제 서버 재시작 후 영속성을 검증했습니다. [DB 구조·실행·검증 안내](docs/DATABASE.md)를 먼저 참고하세요. 아래 Node 실행 안내는 브라우저 데모용입니다.
+> **디자인 개편:** 사진과 여행 시간을 중심으로 화면을 재구성했습니다. [디자인 방향·반응형 검증·미리보기](docs/DESIGN.md). 현재 실행은 `npm run dev:tomcat -- "C:/ssafy/apache-tomcat-11.0.27"`, 접속은 `http://127.0.0.1:18080/teum/index.html`입니다.
+
 ---
 
 ## 1. TEUM은 어떤 서비스인가요?
@@ -391,7 +394,7 @@ getLodgingCandidates
 | 위치/검색 | Kakao Map & Local REST API |
 | 이동 | Kakao 대중교통 / 자동차 경로 API |
 | Auth | Tomcat: HttpSession + CSRF + PBKDF2 / Node: 브라우저 데모 |
-| Preference | LocalStorage `teum.user_preferences.v1` |
+| Preference | Tomcat: MySQL/Memory / Node: LocalStorage `teum.user_preferences.v1` |
 | Trip Save | Tomcat: 서버 Memory/JDBC 저장소 / Node: LocalStorage |
 | QA | Node assert 기반 Domain / Integration tests + Smoke tests |
 

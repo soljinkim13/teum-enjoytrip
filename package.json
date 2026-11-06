@@ -21,6 +21,9 @@
     "bench:algorithm": "node scripts/algorithm-benchmark.mjs",
     "test:three-courses": "node tests/three-courses.test.mjs",
     "test:all-courses:matrix": "node tests/all-course-matrix.integration.test.mjs",
-    "dev:tomcat": "node scripts/run-tomcat.mjs"
+    "dev:tomcat": "node scripts/run-tomcat.mjs",
+    "db:setup": "python -X utf8 scripts/setup-db.py",
+    "db:check": "python -X utf8 scripts/setup-db.py --check",
+    "test:db-adapter": "node tests/database-adapter.test.mjs"
   }
 }

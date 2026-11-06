@@ -10,8 +10,8 @@ import { loadActivePlan, loadPlannerInput, loadPlans, revivePlan, saveActivePlan
 import { normalizePlannerInput } from '../features/planner/validation.js';
 
 const esc = (value) => String(value ?? '').replace(/[&<>'"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
-const legacyPlanLabels = { slow: '🌿 여유로운 틈', full: '⚡ 빽빽한 틈', random: '🎲 랜덤 컨셉 틈' };
-const planLabel = (plan) => plan?.strategyLabel ? `${plan.strategyIcon || '✦'} ${plan.strategyLabel}` : (legacyPlanLabels[plan?.type] || '맞춤 여행');
+const legacyPlanLabels = { slow: '여유로운 틈', full: '촘촘한 틈', random: '발견하는 틈' };
+const planLabel = (plan) => plan?.strategyLabel || legacyPlanLabels[plan?.type] || '맞춤 여행';
 let currentPlan = null;
 let currentInput = null;
 let currentKeys = null;

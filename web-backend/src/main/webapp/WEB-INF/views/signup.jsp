@@ -6,12 +6,12 @@
   <script>window.__TEUM_BACKEND__=true; window.__TEUM_CONTEXT__='<%= request.getContextPath() %>';</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8f2">
+  <meta name="theme-color" content="#dedad3">
   <title>회원가입 — 틈</title>
   <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages/auth.css">
-  <link rel="stylesheet" href="css/taste-v13.css">
+  <link rel="stylesheet" href="css/design.css">
 </head>
 <body class="page auth-page" data-auth-page="signup">
 <header class="site-header">
@@ -19,7 +19,7 @@
     <a class="logo" href="index.html" aria-label="틈 홈">틈</a>
     <div class="header-spacer"></div>
     <a class="header-link" href="explore.html">여행지 둘러보기</a>
-    <a class="header-link" href="login.html">로그인</a>
+    <a class="header-link" href="saved.html">저장한 틈</a>
   </div>
 </header>
 <main class="auth-main">
@@ -27,8 +27,8 @@
     <section class="auth-copy">
       <p class="kicker">Your own little teum</p>
       <h1>나만의 틈을<br>기록해볼까요?</h1>
-      <p>회원 기능은 이번 Front-end 프로젝트에서 LocalStorage로 구현한 학습용 Demo입니다.</p>
-      <div class="auth-postcard-note">SERVER AUTH<br>NOT INCLUDED</div>
+      <p>여행 취향과 저장한 일정을 계정에 보관하고, 다음 여행에서도 이어서 사용하세요.</p>
+      <img class="auth-photo" src="assets/images/photos/seoul-river.webp" alt="서울 한강의 풍경" width="1440" height="703">
     </section>
     <section class="auth-card">
       <p class="auth-card-label">SIGN UP</p>

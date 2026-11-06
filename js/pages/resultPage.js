@@ -4,7 +4,7 @@ import { getRuntimeKeys } from '../features/planner/runtimeConfig.js';
 import { createRouteProvider } from '../api/kakaoRoute.js';
 import { placeProvider } from '../integration/placeProvider.js';
 import { getCurrentUser } from '../core/authStorage.js';
-import { getUserPreference } from '../features/preferences/preferenceStorage.js';
+import { loadUserPreference } from '../features/preferences/preferenceStorage.js';
 import { resolvePreference } from '../features/preferences/preferenceResolver.js';
 import { generatePlans } from '../features/recommendation/generatePlans.js';
 import { formatDuration, formatTime, formatDateTime, minutesBetween } from '../features/recommendation/time.js';
@@ -18,8 +18,8 @@ const toolbar = document.querySelector('#resultToolbar');
 const meta = document.querySelector('#resultMeta');
 const indicator = document.querySelector('#resultIndicator');
 const esc = (value) => String(value ?? '').replace(/[&<>'"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
-const legacyPlanLabels = { slow:'🌿 여유로운 틈', full:'⚡ 빽빽한 틈', random:'🎲 랜덤 컨셉 틈' };
-const planLabel = (plan) => plan?.strategyLabel ? `${plan.strategyIcon || '✦'} ${plan.strategyLabel}` : (legacyPlanLabels[plan?.type] || '맞춤 여행');
+const legacyPlanLabels = { slow:'여유로운 틈', full:'촘촘한 틈', random:'발견하는 틈' };
+const planLabel = (plan) => plan?.strategyLabel ? plan.strategyLabel : (legacyPlanLabels[plan?.type] || '맞춤 여행');
 const planTag = (plan) => plan?.strategyTag || (plan?.theme ? String(plan.theme).toUpperCase() : 'PERSONALIZED');
 
 function routeDistance(plan) {
@@ -117,7 +117,7 @@ async function init() {
     const keys = await getRuntimeKeys();
     const routeProvider = createRouteProvider({ restApiKey:keys.kakaoRestApiKey, apiProxyBaseUrl:keys.kakaoApiProxyBaseUrl, hasKakaoRestApiKey:keys.hasKakaoRestApiKey, allowEstimatedWithoutKey:true });
     const currentUser = getCurrentUser();
-    const storedPreference = currentUser ? getUserPreference(currentUser.id) : null;
+    const storedPreference = currentUser ? await loadUserPreference(currentUser.id) : null;
     const effectivePreference = resolvePreference({ userPreference:storedPreference, tripContext:input });
     const plans = await generatePlans({ input, placeProvider, routeProvider, effectivePreference });
     const stats = plans.meta || {};

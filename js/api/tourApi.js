@@ -1,5 +1,5 @@
 import { getJson, JsonParseError } from '../core/http.js';
-import { isServerMode } from '../core/serverApi.js';
+import { isServerMode, serverRequest } from '../core/serverApi.js';
 import { getRuntimeKeys } from '../features/planner/runtimeConfig.js';
 import { normalizePlace, normalizePlaces } from '../features/explore/placeNormalizer.js';
 
@@ -10,6 +10,7 @@ export const PLACE_TYPE_TO_CONTENT_TYPE_ID = Object.freeze({
   culture: '14',
   event: '15',
   course: '25',
+  activity: '28',
   lodging: '32',
   shopping: '38',
   food: '39',
@@ -179,6 +180,7 @@ function regionItem(item) {
 }
 
 export async function getRegions(options = {}) {
+  if (isServerMode()) return serverRequest('/regions', options);
   const result = await request('ldongCode2', {
     lDongListYn: 'N',
     numOfRows: 100,
@@ -189,6 +191,7 @@ export async function getRegions(options = {}) {
 
 export async function getSubregions(regionCode, options = {}) {
   if (!regionCode) return [];
+  if (isServerMode()) return serverRequest(`/regions/${encodeURIComponent(regionCode)}/subregions`, options);
   const result = await request('ldongCode2', {
     lDongRegnCd: regionCode,
     lDongListYn: 'N',
@@ -202,10 +205,16 @@ export async function searchPlaces({
   areaCode,
   sigunguCode,
   type,
+  keyword,
   page = 1,
   size = 20,
 } = {}, options = {}) {
   const contentTypeId = typeToContentTypeId(type);
+  if (isServerMode()) {
+    const query = new URLSearchParams({ page, size });
+    for (const [key,value] of Object.entries({areaCode,sigunguCode,contentTypeId,keyword})) if(value!==undefined&&value!==null&&value!=='') query.set(key,String(value));
+    return normalizePlaces(await serverRequest(`/places?${query}`, options));
+  }
   const result = await request('areaBasedList2', {
     arrange: 'A',
     lDongRegnCd: areaCode || undefined,
@@ -233,6 +242,11 @@ export async function getNearbyPlaces({
 
   const safeRadius = Math.min(Math.max(Number(radius) || 2000, 1), 20000);
   const contentTypeId = typeToContentTypeId(type);
+  if (isServerMode()) {
+    const query = new URLSearchParams({lat:latitude,lng:longitude,radius:safeRadius,page,size});
+    if(contentTypeId) query.set('contentTypeId',contentTypeId);
+    return normalizePlaces(await serverRequest(`/places?${query}`, options));
+  }
   const result = await request('locationBasedList2', {
     arrange: 'E',
     mapX: longitude,
@@ -245,7 +259,7 @@ export async function getNearbyPlaces({
   return normalizePlaces(result.items);
 }
 
-export async function getPlaceDetail(contentId, contentTypeId, options = {}) {
+async function getTourPlaceDetail(contentId, contentTypeId, options = {}) {
   if (!contentId) throw new TypeError('contentId가 필요합니다.');
 
   const { strictIntro = false, ...requestOptions } = options;
@@ -285,6 +299,19 @@ export async function getPlaceDetail(contentId, contentTypeId, options = {}) {
   }
 
   return normalizePlace(commonItem, { intro: introItem });
+}
+
+export async function getPlaceDetail(contentId, contentTypeId, options = {}) {
+  if (!isServerMode()) return getTourPlaceDetail(contentId, contentTypeId, options);
+  const raw = await serverRequest(`/places/${encodeURIComponent(contentId)}`, options);
+  const place = normalizePlace(raw);
+  try {
+    const detail = await getTourPlaceDetail(contentId, place.contentTypeId, options);
+    return { ...place, overview:place.overview || detail.overview, imageUrl:place.imageUrl || detail.imageUrl, openInfo:detail.openInfo, detailSource:'database+tourapi' };
+  } catch (error) {
+    if (options.strictIntro || error.name === 'AbortError') throw error;
+    return { ...place, detailSource:'database', detailWarning:'추가 상세 정보를 불러오지 못했습니다.' };
+  }
 }
 
 export function getFoodCandidates(params = {}, options = {}) {

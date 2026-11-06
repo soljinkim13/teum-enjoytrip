@@ -11,11 +11,16 @@ import {
   changeCurrentPassword,
   requestPasswordReset,
 } from '../core/authStorage.js';
-import { getUserPreference, hasCompletedPreference, deleteUserPreference } from '../features/preferences/preferenceStorage.js';
+import { getUserPreference, hasCompletedPreference, deleteUserPreference, loadUserPreference, clearPreferenceCache } from '../features/preferences/preferenceStorage.js';
 import { preferenceSummary } from '../features/preferences/preferenceScoring.js';
 import { deleteTripsByOwner } from '../core/tripStorage.js';
 import { isServerMode } from '../core/serverApi.js';
 await initServerSession();
+let preferenceLoadError = null;
+try { await loadUserPreference(getCurrentUser()?.id); }
+catch (error) {
+  preferenceLoadError = error;
+}
 import { isValidEmail, validatePassword, validateSignup } from '../features/auth/validation.js';
 
 const page = document.body.dataset.authPage;
@@ -102,6 +107,8 @@ function initLogin() {
 
     try {
       const user = await login({ email, password });
+      clearPreferenceCache();
+      await loadUserPreference(user.id);
       toast('로그인했어요.');
       const next = new URLSearchParams(location.search).get('next');
       const destination = !hasCompletedPreference(user.id)
@@ -156,6 +163,7 @@ function renderProfile(user) {
 function renderPreferenceSummary(user) {
   const root = document.querySelector('#preference-summary');
   if (!root || !user) return;
+  if (preferenceLoadError) { root.textContent = `취향 정보를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요. ${preferenceLoadError.message}`; return; }
   const preference = getUserPreference(user.id);
   if (!preference?.completed) {
     root.innerHTML = '<p>아직 여행 취향을 설정하지 않았어요.</p><a class="preference-edit-link" href="onboarding.html">취향 설정하기 →</a>';
@@ -245,7 +253,7 @@ function initMypage() {
       const deletingUser = getCurrentUser();
       await deleteCurrentUser(document.querySelector('#delete-current-password')?.value || '');
       if (deletingUser) {
-        deleteUserPreference(deletingUser.id);
+        await deleteUserPreference(deletingUser.id);
         deleteTripsByOwner(deletingUser.id);
       }
       closeModal('#deleteModal');

@@ -14,7 +14,7 @@ public final class UserService {
   public User register(String email,String password,String nickname){email=validEmail(email);validPassword(password);nickname=validNickname(nickname);
     if(users.byEmail(email).isPresent())throw new ServiceError(409,"DUPLICATE_EMAIL","이미 가입된 이메일입니다.");
     String now=Instant.now().toString();User user=new User(UUID.randomUUID().toString(),email,Passwords.hash(password),nickname,"active",now,now);
-    try{users.insert(user);}catch(IllegalStateException e){throw new ServiceError(409,"DUPLICATE_EMAIL","이미 가입된 이메일입니다.");}return user;
+    try{users.insert(user);}catch(IllegalStateException e){if(!"duplicate_email".equals(e.getMessage()))throw e;throw new ServiceError(409,"DUPLICATE_EMAIL","이미 가입된 이메일입니다.");}return user;
   }
   public User login(String email,String password){email=validEmail(email);
     User user=users.byEmail(email).orElse(null);
@@ -23,7 +23,7 @@ public final class UserService {
   public User get(String id){return users.byId(id).filter(u->"active".equals(u.status())).orElseThrow(()->new ServiceError(401,"NOT_AUTHENTICATED","로그인이 필요합니다."));}
   public User update(String id,String email,String nickname){User user=get(id);email=validEmail(email);nickname=validNickname(nickname);
     if(users.byEmail(email).filter(u->!u.id().equals(id)).isPresent())throw new ServiceError(409,"DUPLICATE_EMAIL","이미 가입된 이메일입니다.");
-    User changed=user.updated(email,nickname,Instant.now().toString());try{users.update(changed);}catch(IllegalStateException e){throw new ServiceError(409,"DUPLICATE_EMAIL","이미 가입된 이메일입니다.");}return changed;
+    User changed=user.updated(email,nickname,Instant.now().toString());try{users.update(changed);}catch(IllegalStateException e){if(!"duplicate_email".equals(e.getMessage()))throw e;throw new ServiceError(409,"DUPLICATE_EMAIL","이미 가입된 이메일입니다.");}return changed;
   }
   public void changePassword(String id,String current,String next){User user=get(id);
     if(!Passwords.verify(current==null?"":current,user.passwordHash()))throw new ServiceError(403,"INVALID_CREDENTIALS","현재 비밀번호를 확인해 주세요.");

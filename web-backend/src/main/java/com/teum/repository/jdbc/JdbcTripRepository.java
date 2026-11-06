@@ -18,10 +18,12 @@ public final class JdbcTripRepository implements TripRepository {
   private static void stops(Connection c,Trip t)throws SQLException{
     // Stops are denormalized from the versioned snapshot so future SQL queries can use day/order.
     Object raw=t.plan().get("places");if(!(raw instanceof List<?> places))return;
-    try(PreparedStatement p=c.prepareStatement("INSERT INTO trip_stops(id,trip_id,day_number,visit_order,place_external_id,place_title,latitude,longitude) VALUES(?,?,?,?,?,?,?,?)")){
+    try(PreparedStatement p=c.prepareStatement("INSERT INTO trip_stops(id,trip_id,day_number,visit_order,place_external_id,place_title,latitude,longitude,attraction_no) VALUES(?,?,?,?,?,?,?,?,(SELECT no FROM attractions WHERE content_id=?))")){
       int i=0;for(Object item:places){if(!(item instanceof Map<?,?> entry))continue;Object nested=entry.get("place");Map<?,?> place=nested instanceof Map<?,?> pm?pm:entry;
         p.setString(1,UUID.randomUUID().toString());p.setString(2,t.id());p.setInt(3,number(entry.get("day"),1));p.setInt(4,++i);
-        p.setString(5,str(place.get("id")));p.setString(6,str(place.get("title")));nullableDouble(p,7,place.get("lat"));nullableDouble(p,8,place.get("lng"));p.addBatch();
+        String externalId=str(place.get("contentId")!=null?place.get("contentId"):place.get("id"));
+        p.setString(5,externalId);p.setString(6,str(place.get("title")));nullableDouble(p,7,place.get("lat"));nullableDouble(p,8,place.get("lng"));
+        try{p.setInt(9,Integer.parseInt(externalId));}catch(NumberFormatException e){p.setNull(9,Types.INTEGER);}p.addBatch();
       }p.executeBatch();
     }
   }
@@ -35,7 +37,7 @@ public final class JdbcTripRepository implements TripRepository {
   }catch(Exception e){throw new IllegalStateException("Trip insert failed",e);}}
   public void update(Trip t){try(Connection c=db.open()){c.setAutoCommit(false);try{
     try(PreparedStatement p=c.prepareStatement("UPDATE trips SET updated_at=?,planner_input=?,plan_snapshot=?,schema_version=? WHERE id=? AND user_id=?")){
-      p.setString(1,t.updatedAt());p.setString(2,Json.stringify(t.plannerInput()));p.setString(3,Json.stringify(t.plan()));p.setInt(4,t.schemaVersion());p.setString(5,t.id());p.setString(6,t.ownerUserId());p.executeUpdate();}
+      p.setString(1,t.updatedAt());p.setString(2,Json.stringify(t.plannerInput()));p.setString(3,Json.stringify(t.plan()));p.setInt(4,t.schemaVersion());p.setString(5,t.id());p.setString(6,t.ownerUserId());if(p.executeUpdate()!=1)throw new SQLException("Trip no longer exists");}
     try(PreparedStatement p=c.prepareStatement("DELETE FROM trip_stops WHERE trip_id=?")){p.setString(1,t.id());p.executeUpdate();}stops(c,t);c.commit();
   }catch(Exception e){c.rollback();throw e;}}catch(Exception e){throw new IllegalStateException("Trip update failed",e);}}
   public boolean delete(String owner,String id){try(Connection c=db.open();PreparedStatement p=c.prepareStatement("DELETE FROM trips WHERE user_id=? AND id=?")){p.setString(1,owner);p.setString(2,id);return p.executeUpdate()>0;}catch(SQLException e){throw JdbcConnection.failure(e);}}

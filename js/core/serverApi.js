@@ -19,13 +19,14 @@ export async function initServerSession() {
     }).catch((error) => { initialization = null; throw error; });
   return initialization;
 }
-export async function serverRequest(endpoint, { method = 'GET', data } = {}) {
+export async function serverRequest(endpoint, { method = 'GET', data, signal } = {}) {
   if (!isServerMode()) throw new Error('Servlet 서버 모드에서만 호출할 수 있습니다.');
   await initServerSession();
   const response = await fetch(`${base()}${endpoint}`, {
     method,
     credentials: 'same-origin',
     cache: 'no-store',
+    ...(signal ? { signal } : {}),
     headers: { Accept: 'application/json', ...(method !== 'GET' ? { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken } : {}) },
     ...(data === undefined ? {} : { body: JSON.stringify(data) }),
   });

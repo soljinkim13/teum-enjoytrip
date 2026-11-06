@@ -6,16 +6,16 @@
   <script>window.__TEUM_BACKEND__=true; window.__TEUM_CONTEXT__='<%= request.getContextPath() %>';</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8f2">
+  <meta name="theme-color" content="#dedad3">
   <title>여행 취향 설정 — 틈</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages/onboarding.css">
-  <link rel="stylesheet" href="css/taste-v13.css">
+  <link rel="stylesheet" href="css/design.css">
 </head>
 <body class="page onboarding-page">
 <header class="site-header"><div class="container header-inner"><a class="logo" href="index.html" aria-label="틈 홈">틈</a><div class="header-spacer"></div><button class="survey-skip" id="skipSurvey" type="button">기본 취향으로 건너뛰기</button></div></header>
 <main class="onboarding-main"><div class="container onboarding-shell">
-  <section class="onboarding-copy"><p class="kicker">나에게 맞는 여행</p><h1>어떤 여행을<br>좋아하세요?</h1><p>좋아하는 장소와 이동 방식을 알려주세요. 다음 여행을 고를 때 참고할게요.</p><div class="survey-progress-track"><span id="surveyProgress"></span></div></section>
+  <section class="onboarding-copy"><p class="kicker">나에게 맞는 여행</p><h1>어떤 여행을<br> 좋아하세요?</h1><p>좋아하는 장소와 이동 방식을 알려주세요. 다음 여행을 고를 때 참고할게요.</p><div class="survey-progress-track"><span id="surveyProgress"></span></div></section>
   <section class="survey-card">
     <form id="preferenceForm">
       <div class="survey-step" data-survey-step><p class="survey-step-label">01 / 06</p><h2>여행에서 어떤 순간이 좋아요?</h2><p>여러 개 골라도 좋아요.</p><div class="survey-choice-grid" id="categoryChoices"></div></div>

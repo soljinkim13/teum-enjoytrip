@@ -6,11 +6,11 @@
   <script>window.__TEUM_BACKEND__=true; window.__TEUM_CONTEXT__='<%= request.getContextPath() %>';</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8f2">
+  <meta name="theme-color" content="#dedad3">
   <title>여행지 상세 — 틈</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages/explore.css">
-  <link rel="stylesheet" href="css/taste-v13.css">
+  <link rel="stylesheet" href="css/design.css">
 </head>
 <body class="page place-page">
 <header class="site-header">
@@ -18,7 +18,7 @@
     <a class="logo" href="index.html" aria-label="틈 홈">틈</a>
     <div class="header-spacer"></div>
     <a class="header-link" href="explore.html">여행지 둘러보기</a>
-    <a class="header-link" href="login.html">로그인</a>
+    <a class="header-link" href="saved.html">저장한 틈</a>
     <a class="my-pill" href="mypage.html" aria-label="마이 페이지">MY</a>
   </div>
 </header>

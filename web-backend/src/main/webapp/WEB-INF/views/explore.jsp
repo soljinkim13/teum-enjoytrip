@@ -6,11 +6,11 @@
   <script>window.__TEUM_BACKEND__=true; window.__TEUM_CONTEXT__='<%= request.getContextPath() %>';</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8f2">
+  <meta name="theme-color" content="#dedad3">
   <title>여행지 둘러보기 — 틈</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages/explore.css">
-  <link rel="stylesheet" href="css/taste-v13.css">
+  <link rel="stylesheet" href="css/design.css">
 </head>
 <body class="page explore-page">
 <header class="site-header">
@@ -18,7 +18,7 @@
     <a class="logo" href="index.html" aria-label="틈 홈">틈</a>
     <div class="header-spacer"></div>
     <a class="header-link" href="explore.html" aria-current="page">여행지 둘러보기</a>
-    <a class="header-link" href="login.html">로그인</a>
+    <a class="header-link" href="saved.html">저장한 틈</a>
     <a class="my-pill" href="mypage.html" aria-label="마이 페이지">MY</a>
   </div>
 </header>
@@ -27,8 +27,8 @@
   <section class="explore-hero">
     <div class="container explore-hero-grid">
       <div>
-        <p class="kicker">TourAPI discovery</p>
-        <h1>오늘의 틈에 어울리는<br>여행지를 찾아보세요.</h1>
+
+        <h1>마음이 가는 여행지</h1>
         <p class="explore-lead">한국관광공사 관광정보를 지역과 여행 유형으로 가볍게 둘러볼 수 있어요.</p>
       </div>
       <div class="explore-stamp" aria-hidden="true">FIND<br>A PLACE</div>
@@ -99,7 +99,7 @@
 </main>
 
 <footer class="explore-footer">
-  <div class="container">관광정보 출처: 한국관광공사 TourAPI · 틈은 Front-end 학습용 프로젝트입니다.</div>
+  <div class="container">관광정보 출처: 한국관광공사 · 방문 전 최신 정보를 확인해 주세요.</div>
 </footer>
 
 <script type="module" src="js/pages/explorePage.js"></script>

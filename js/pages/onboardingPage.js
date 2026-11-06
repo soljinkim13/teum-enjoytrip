@@ -2,7 +2,7 @@ import { initServerSession } from '../core/authStorage.js';
 await initServerSession();
 import { getCurrentUser } from '../core/authStorage.js';
 import { createDefaultPreference } from '../features/preferences/defaultPreference.js';
-import { saveUserPreference, getUserPreference } from '../features/preferences/preferenceStorage.js';
+import { saveUserPreference, loadUserPreference } from '../features/preferences/preferenceStorage.js';
 import { CATEGORY_OPTIONS } from '../features/onboarding/surveyConfig.js';
 import { preferenceSummary } from '../features/preferences/preferenceScoring.js';
 
@@ -22,7 +22,18 @@ const completeButton = document.querySelector('#surveyComplete');
 const summary = document.querySelector('#surveySummary');
 let current = 0;
 
-const existing = getUserPreference(user?.id);
+let existing;
+try { existing = await loadUserPreference(user?.id); }
+catch (error) {
+  const message = document.createElement('p');
+  message.setAttribute('role','alert');
+  message.textContent = `여행 취향을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요. ${error.message}`;
+  form.before(message);
+  form.hidden = true;
+  document.querySelector('.survey-actions').hidden = true;
+  document.querySelector('#skipSurvey')?.setAttribute('hidden','');
+  throw error;
+}
 const state = existing || createDefaultPreference();
 
 function renderCategories() {
@@ -92,16 +103,29 @@ function showStep(index) {
 
 nextButton.addEventListener('click', () => showStep(current + 1));
 prevButton.addEventListener('click', () => showStep(current - 1));
-completeButton.addEventListener('click', () => {
+async function persist(preference) {
+  completeButton.disabled = true;
+  const skip = document.querySelector('#skipSurvey');
+  if (skip) skip.disabled = true;
+  try {
+    await saveUserPreference(user.id, preference);
+    location.href = editing ? 'mypage.html?preferenceUpdated=1' : 'index.html?onboarded=1';
+  } catch (error) {
+    showStep(steps.length - 1);
+    summary.textContent = `취향을 저장하지 못했습니다. ${error.message}`;
+    completeButton.disabled = false;
+    if (skip) skip.disabled = false;
+  }
+}
+
+completeButton.addEventListener('click', async () => {
   if (!user) return;
-  saveUserPreference(user.id, collect());
-  location.href = editing ? 'mypage.html?preferenceUpdated=1' : 'index.html?onboarded=1';
+  await persist(collect());
 });
 
-document.querySelector('#skipSurvey')?.addEventListener('click', () => {
+document.querySelector('#skipSurvey')?.addEventListener('click', async () => {
   if (!user) return;
-  saveUserPreference(user.id, { ...createDefaultPreference(), completed:true, preferenceMode:'neutral' });
-  location.href = editing ? 'mypage.html?preferenceUpdated=1' : 'index.html?onboarded=1';
+  await persist({ ...createDefaultPreference(), completed:true, preferenceMode:'neutral' });
 });
 
 syncInitial();

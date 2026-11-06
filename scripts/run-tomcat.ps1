@@ -17,8 +17,12 @@ foreach ($line in Get-Content $envFile -Encoding utf8) {
 }
 if (-not (Test-Path (Join-Path $TomcatHome 'bin/catalina.bat'))) { throw "Not a Tomcat home: $TomcatHome" }
 if (-not $SkipBuild) {
-  & mvn -f (Join-Path $root 'web-backend/pom.xml') clean package
-  if ($LASTEXITCODE -ne 0) { throw 'Maven build failed' }
+  if (Get-Command mvn -ErrorAction SilentlyContinue) {
+    & mvn -f (Join-Path $root 'web-backend/pom.xml') clean package
+  } else {
+    & python -X utf8 (Join-Path $root 'scripts/build-war.py')
+  }
+  if ($LASTEXITCODE -ne 0) { throw 'WAR build failed' }
 }
 $war = Join-Path $root 'web-backend/target/ROOT.war'
 if (-not (Test-Path $war)) { throw "Missing WAR: $war" }
