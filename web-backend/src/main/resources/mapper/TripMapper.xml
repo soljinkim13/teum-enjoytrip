@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.teum.mapper.TripMapper">
+  <sql id="columns">id,user_id,created_at,updated_at,planner_input,plan_snapshot,schema_version</sql>
+  <select id="list" resultType="map">
+    SELECT <include refid="columns"/> FROM trips WHERE user_id=#{owner} ORDER BY created_at DESC
+  </select>
+  <select id="find" resultType="map">
+    SELECT <include refid="columns"/> FROM trips WHERE user_id=#{owner} AND id=#{id}
+  </select>
+  <insert id="insert">
+    INSERT INTO trips(id,user_id,created_at,updated_at,planner_input,plan_snapshot,schema_version)
+    VALUES(#{trip.id},#{trip.userId},#{trip.createdAt},#{trip.updatedAt},#{trip.plannerInput},#{trip.planSnapshot},#{trip.schemaVersion})
+  </insert>
+  <update id="update">
+    UPDATE trips SET updated_at=#{trip.updatedAt},planner_input=#{trip.plannerInput},
+      plan_snapshot=#{trip.planSnapshot},schema_version=#{trip.schemaVersion}
+    WHERE id=#{trip.id} AND user_id=#{trip.userId}
+  </update>
+  <delete id="delete">DELETE FROM trips WHERE user_id=#{owner} AND id=#{id}</delete>
+  <delete id="deleteByOwner">DELETE FROM trips WHERE user_id=#{owner}</delete>
+  <delete id="deleteStops">DELETE FROM trip_stops WHERE trip_id=#{tripId}</delete>
+  <insert id="insertStop">
+    INSERT INTO trip_stops(id,trip_id,day_number,visit_order,place_external_id,place_title,latitude,longitude,attraction_no)
+    VALUES(#{stop.id},#{stop.tripId},#{stop.day},#{stop.visitOrder},#{stop.externalId},#{stop.title},
+       #{stop.lat,jdbcType=DOUBLE},#{stop.lng,jdbcType=DOUBLE},
+       (SELECT no FROM attractions WHERE content_id=#{stop.contentId,jdbcType=INTEGER}))
+  </insert>
+</mapper>

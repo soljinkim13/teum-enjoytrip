@@ -1,0 +1,30 @@
+js/config/keys.local.js
+.env.local
+.DS_Store
+
+web-backend/target/
+web-backend/.settings/
+web-backend/.classpath
+web-backend/.project
+
+# API keys: keep private
+.env*
+!.env.example
+**/keys.local.js
+
+algorithm-java/build/
+node_modules/
+__pycache__/
+*.pyc
+.taste-skill/
+.local-notes/
+
+# Generated reports and retired project artifacts (kept locally when needed)
+docs/qa/
+docs/history/
+docs/algorithm-pjt/
+docs/all-courses/
+docs/food-balance/
+docs/three-courses/
+assets/demo/
+web-backend/src/main/webapp/assets/demo/

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.teum.mapper.PlaceMapper">
+  <select id="regions" resultType="map">
+    <choose>
+      <when test="sido == null">
+        SELECT CAST(sido_code AS CHAR) AS code, sido_name AS name FROM sidos ORDER BY no
+      </when>
+      <otherwise>
+        SELECT CAST(gugun_code AS CHAR) AS code, gugun_name AS name
+        FROM guguns WHERE sido_code=#{sido} ORDER BY gugun_name, no
+      </otherwise>
+    </choose>
+  </select>
+  <sql id="columns">
+    a.no AS attractionNo,
+    a.content_id AS contentid,
+    a.title AS title,
+    a.content_type_id AS contenttypeid,
+    a.area_code AS areacode,
+    a.si_gun_gu_code AS sigungucode,
+    a.first_image1 AS firstimage,
+    a.first_image2 AS firstimage2,
+    a.latitude AS mapy,
+    a.longitude AS mapx,
+    a.tel AS tel,
+    a.addr1 AS addr1,
+    a.addr2 AS addr2,
+    a.homepage AS homepage,
+    a.overview AS overview,
+    'database' AS source
+  </sql>
+  <select id="detail" resultType="map">
+    SELECT <include refid="columns"/> FROM attractions a WHERE a.content_id=#{contentId}
+  </select>
+  <select id="search" resultType="map">
+    SELECT <include refid="columns"/>
+    <if test="lat != null">
+      , 6371000*ACOS(LEAST(1,GREATEST(-1,
+          SIN(RADIANS(#{lat}))*SIN(RADIANS(a.latitude))+
+          COS(RADIANS(#{lat}))*COS(RADIANS(a.latitude))*COS(RADIANS(a.longitude-#{lng}))
+      ))) AS distance
+    </if>
+    FROM attractions a
+    WHERE a.content_id IS NOT NULL
+    <if test="area != null"> AND a.area_code=#{area}</if>
+    <if test="gugun != null"> AND a.si_gun_gu_code=#{gugun}</if>
+    <if test="type != null"> AND a.content_type_id=#{type}</if>
+    <if test="keyword != null and keyword != ''"> AND LOCATE(#{keyword},a.title)&gt;0</if>
+    <choose>
+      <when test="lat != null">
+        AND a.latitude BETWEEN #{latMin} AND #{latMax}
+        AND a.longitude BETWEEN -180 AND 180
+        HAVING distance &lt;= #{radius}
+        ORDER BY distance,a.no
+      </when>
+      <otherwise>
+        ORDER BY a.title,a.no
+      </otherwise>
+    </choose>
+    LIMIT #{size} OFFSET #{offset}
+  </select>
+</mapper>

@@ -1,0 +1,52 @@
+digraph TEUM {
+  graph [label="TEUM - Spring MVC / MyBatis Class Structure",labelloc=t,fontsize=26,fontname="DejaVu Sans",rankdir=TB,splines=ortho,pad=0.25,compound=true,nodesep=0.32,ranksep=0.58,bgcolor=white];
+  node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,margin="0.16,0.1",color="#CFD7E3",fontcolor="#1D2939"];
+  edge [color="#778399",arrowsize=0.65,penwidth=1.3];
+  subgraph cluster_controller {label="Spring MVC Controllers"; color="#C7DFEF"; style="rounded,filled"; fillcolor="#F1F8FC";
+    node [fillcolor="#D8ECFC"];
+    placeC [label="PlaceController\n@RestController"];
+    authC [label="AuthController\n@RestController"];
+    userC [label="UserController\n@RestController"];
+    tripC [label="TripController\n@RestController"];
+  }
+  subgraph cluster_service {label="Spring-managed Services"; color="#BFE2C8"; style="rounded,filled"; fillcolor="#F5FBF7";
+    node [fillcolor="#DFF2E5"];
+    placeS [label="PlaceService"];
+    userS [label="UserService"];
+    tripS [label="TripService"];
+    prefS [label="PreferenceService"];
+    resetS [label="PasswordResetService"];
+    accountS [label="AccountService\n@Transactional"];
+  }
+  subgraph cluster_interface {label="Repository Interfaces"; color="#D3D9E1"; style="rounded,filled"; fillcolor="#F7F8FA";
+    node [fillcolor="#F0F2F5"];
+    placeI [label="<<interface>>\nPlaceRepository"];
+    userI [label="<<interface>>\nUserRepository"];
+    tripI [label="<<interface>>\nTripRepository"];
+    prefI [label="<<interface>>\nPreferenceRepository"];
+    resetI [label="<<interface>>\nResetTokenRepository"];
+  }
+  subgraph cluster_repository {label="MyBatis Repository Adapters";color="#F0D2B9";style="rounded,filled";fillcolor="#FEF9F5";
+    node [fillcolor="#FAEADB"];
+    placeR [label="MyBatisPlaceRepository"];
+    userR [label="MyBatisUserRepository"];
+    tripR [label="MyBatisTripRepository\n@Transactional"];
+    prefR [label="MyBatisPreferenceRepository\n@Transactional"];
+    resetR [label="MyBatisResetTokenRepository\n@Transactional"];
+  }
+  subgraph cluster_mapper {label="MyBatis @Mapper + XML";color="#DFCFFA";style="rounded,filled";fillcolor="#FAF7FF";
+    node [fillcolor="#EDE4FF"];
+    placeM [label="PlaceMapper (.xml)"];
+    userM [label="UserMapper (.xml)"];
+    tripM [label="TripMapper (.xml)"];
+    prefM [label="PreferenceMapper (.xml)"];
+    resetM [label="ResetTokenMapper (.xml)"];
+  }
+  db [label="MySQL\nExisting 10 Tables",fillcolor="#D9DEE5",shape=cylinder];
+  placeC -> placeS;authC -> userS;userC -> userS;tripC -> tripS;
+  authC -> resetS;userC -> prefS;userC -> accountS;
+  placeS -> placeI;userS -> userI;tripS -> tripI;prefS -> prefI;resetS -> resetI;
+  placeI -> placeR;userI -> userR;tripI -> tripR;prefI -> prefR;resetI -> resetR;
+  placeR -> placeM;userR -> userM;tripR -> tripM;prefR -> prefM;resetR -> resetM;
+  {placeM userM tripM prefM resetM} -> db;
+}
