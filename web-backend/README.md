@@ -2,8 +2,6 @@
 
 **원본 EnjoyTrip/TEUM을 Spring Framework + MyBatis로 전환한 작업본입니다.** 기존 JSP/JavaScript/추천 엔진/DB 스키마를 보존했습니다.
 
-> 실제 빌드·배포 결과와 실행 화면은 [제출 검증 기록](../docs/spring-mybatis/10_FINAL_VERIFICATION.md)을 참고하세요.
-
 ## 필수 환경
 - **JDK 21**, **Maven 3.9+**, **Apache Tomcat 11** (Servlet 6.1).
 - **Spring Framework 7.0.10**, **MyBatis-Spring 4.1.0**, MyBatis 3.5.19.
@@ -40,8 +38,6 @@
 - `com.teum.mapper` / `src/main/resources/mapper` → 인터페이스 및 SQL XML.
 - 순수 Java 서비스는 `com.teum.service`에 그대로 유지.
 
-**상세 요구사항 추적표·API·클래스 다이어그램·테스트 계획:** [`../docs/spring-mybatis/00_START_HERE.md`](../docs/spring-mybatis/00_START_HERE.md).
-
 ## Spring MVC + MyBatis 3차 검증 (2026-11-13)
 
 기존 Servlet/JDBC 테스트에 더해, 실제 Spring Controller Java 메서드와 MyBatis Repository의 오프라인 테스트를 추가했습니다.
@@ -54,4 +50,4 @@ bash web-backend/qa/run-offline-verification.sh
 bash web-backend/qa/run-live-docker.sh
 ```
 
-두 번째 명령은 Docker 이미지를 다운로드하고 **폐기 가능한 별도 MySQL DB**를 생성한 뒤 테스트·정리합니다. 운영 DB를 초기화하지 않습니다. GitHub Actions 설정은 `.github/workflows/spring-mybatis-verification.yml`에 있습니다. Docker 없이 실행한 동일 스택의 검증 결과는 [제출 검증 기록](../docs/spring-mybatis/10_FINAL_VERIFICATION.md)을 참고하세요.
+두 번째 명령은 Docker 이미지를 다운로드하고 **폐기 가능한 별도 MySQL DB**를 생성한 뒤 테스트·정리합니다. 운영 DB를 초기화하지 않습니다. GitHub Actions 설정은 `.github/workflows/spring-mybatis-verification.yml`에 있습니다.

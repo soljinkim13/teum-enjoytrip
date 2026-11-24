@@ -1,13 +1,6 @@
-> **2026-11-13 Spring MVC + MyBatis 전환 작업본 안내**  
-> 웹 백엔드는 Spring Framework 7 / MyBatis로 변경했습니다. 새로운 STS/Tomcat 11 실행 기준은 [`web-backend/README.md`](web-backend/README.md), 설계 및 검증표는 [`docs/spring-mybatis/00_START_HERE.md`](docs/spring-mybatis/00_START_HERE.md)를 확인하세요. 최종 실행 결과와 증빙은 [제출 검증 기록](docs/spring-mybatis/10_FINAL_VERIFICATION.md)에 정리했습니다.
-
 # 틈 TEUM — EnjoyTrip Database
 
 출발지·여행 취향·귀가 시간을 바탕으로 국내 여행 일정을 추천하고, 회원별 취향과 일정을 MySQL에 저장하는 서비스다.
-
-![메인 화면](docs/design-desktop.jpg)
-
-[모바일 화면](docs/design-mobile.jpg) · [DB 구조와 ERD](docs/DATABASE.md) · [화면 구성](docs/DESIGN.md)
 
 ## 주요 기능
 
@@ -71,7 +64,7 @@ python -X utf8 scripts/setup-db.py --dump "C:/자료/SSAFY_TRIP_Dump.sql"
 npm run db:check
 ```
 
-기존 테이블이 있으면 초기화를 중단하며 자동으로 덮어쓰지 않는다. [초기화·테이블·인덱스·외래 키 설명](docs/DATABASE.md)을 참고한다.
+기존 테이블이 있으면 초기화를 중단하며 자동으로 덮어쓰지 않는다.
 
 ### 3. Tomcat 실행
 
@@ -102,7 +95,7 @@ npm run dev:tomcat -- "C:/ssafy/apache-tomcat-11.0.27"
 - 일정 스냅샷과 방문 장소를 하나의 트랜잭션으로 저장한다.
 - 회원 삭제 시 관련 취향·일정·토큰을 연쇄 삭제한다.
 
-DDL: [schema.sql](web-backend/src/main/resources/db/schema.sql) · 관계와 요청 흐름: [DATABASE.md](docs/DATABASE.md)
+DDL: [schema.sql](web-backend/src/main/resources/db/schema.sql)
 
 ## 검증
 
@@ -142,7 +135,3 @@ python -X utf8 web-backend/qa/live-db-flow.py --tomcat-home "C:/ssafy/apache-tom
 | `tests/`, `web-backend/src/test/`, `web-backend/qa/` | 회귀·JDBC·HTTP 테스트 |
 
 이미지 출처는 [사진 출처](assets/images/photos/credits.htm), 글꼴 라이선스는 [OFL.txt](assets/vendor/fonts/OFL.txt)에 명시했다.
-
-### Spring/MyBatis 전환 3차 검증 (2026-11-13)
-
-오프라인 Controller·Mapper·JSP 정적 자산 검증을 확대했고, `web-backend/qa/run-live-docker.sh` 및 `.github/workflows/spring-mybatis-verification.yml`에 **테스트 전용 MySQL + Tomcat을 이용한 실제 통합 검증 자동화**를 추가했습니다. 3차 오프라인 결과는 [3차 검증 기록](docs/spring-mybatis/09_THIRD_PASS_VERIFICATION.md)에 남겼습니다. 최종 Maven 빌드와 Tomcat·MySQL 실행 결과는 [제출 검증 기록](docs/spring-mybatis/10_FINAL_VERIFICATION.md)에서 확인할 수 있습니다.

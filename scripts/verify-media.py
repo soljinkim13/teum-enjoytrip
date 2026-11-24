@@ -8,8 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 root = Path(__file__).resolve().parents[1]
 documents = [root / name for name in (
-    'README.md', 'docs/DESIGN.md', 'docs/DATABASE.md',
-    'docs/PROJECT_STRUCTURE.md', 'docs/web-backend/04_QA.md',
+    'README.md', 'web-backend/README.md',
 )]
 failures = []
 checked = 0
