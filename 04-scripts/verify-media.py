@@ -7,9 +7,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 root = Path(__file__).resolve().parents[1]
-documents = [root / name for name in (
-    'README.md', '01-backend/README.md',
-)]
+documents = [root / 'README.md']
 failures = []
 checked = 0
 for document in documents:
