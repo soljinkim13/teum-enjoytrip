@@ -2,11 +2,19 @@ name: Spring MVC + MyBatis verification
 on:
   push:
     paths:
-      - 'web-backend/**'
+      - '01-backend/**'
+      - '02-frontend/**'
+      - '04-scripts/**'
+      - '05-tests/**'
+      - 'package.json'
       - '.github/workflows/spring-mybatis-verification.yml'
   pull_request:
     paths:
-      - 'web-backend/**'
+      - '01-backend/**'
+      - '02-frontend/**'
+      - '04-scripts/**'
+      - '05-tests/**'
+      - 'package.json'
       - '.github/workflows/spring-mybatis-verification.yml'
   workflow_dispatch:
 
@@ -26,6 +34,6 @@ jobs:
         with:
           node-version: '22'
       - name: Offline existing functionality and MyBatis adapters
-        run: bash web-backend/qa/run-offline-verification.sh
+        run: bash 01-backend/qa/run-offline-verification.sh
       - name: Full Maven / MySQL / Tomcat HTTP integration test
-        run: bash web-backend/qa/run-live-docker.sh
+        run: bash 01-backend/qa/run-live-docker.sh

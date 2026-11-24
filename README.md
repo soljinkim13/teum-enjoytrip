@@ -31,7 +31,7 @@ MyBatis Mapper XML이 SQL을 정의한다. Controller, Service, Repository가 �
 
 ## 실행
 
-소스를 빌드하려면 Java 21과 Maven 3.9 이상을 사용한다. 포함된 `deploy/ROOT.war`를 직접 배포할 때는 [Tomcat 환경변수 설정](web-backend/README.md#sts-실행)과 MySQL 8 스키마 준비가 필요하다. 아래 실행 스크립트와 검증 도구에는 Node.js 22 이상 및 Python 3이 필요하다.
+소스를 빌드하려면 Java 21과 Maven 3.9 이상을 사용한다. 포함된 `06-deploy/ROOT.war`를 직접 배포할 때는 [Tomcat 환경변수 설정](01-backend/README.md#sts-실행)과 MySQL 8 스키마 준비가 필요하다. 아래 실행 스크립트와 검증 도구에는 Node.js 22 이상 및 Python 3이 필요하다.
 
 ### 1. 환경 설정
 
@@ -55,7 +55,7 @@ TEUM_HTTP_PORT=18080
 새 환경의 빈 DB에만 실행한다. 수업에서 제공받은 `SSAFY_TRIP_Dump.sql`을 별도로 준비한다. 원본 덤프와 개인 DB 데이터는 저장소에 포함하지 않는다.
 
 ```powershell
-python -X utf8 scripts/setup-db.py --dump "C:/자료/SSAFY_TRIP_Dump.sql"
+python -X utf8 04-scripts/setup-db.py --dump "C:/자료/SSAFY_TRIP_Dump.sql"
 ```
 
 이미 초기화한 DB에서는 확인만 실행한다.
@@ -76,7 +76,7 @@ npm run dev:tomcat -- "C:/ssafy/apache-tomcat-11.0.27"
 
 접속: **http://127.0.0.1:18080/teum/index.html**
 
-실행 폴더는 `web-backend/target/tomcat-local`이며 설치된 Tomcat의 설정이나 다른 애플리케이션을 변경하지 않는다. Java 추천 엔진은 별도 터미널에서 `npm run java:server`로 실행할 수 있다.
+실행 폴더는 `01-backend/target/tomcat-local`이며 설치된 Tomcat의 설정이나 다른 애플리케이션을 변경하지 않는다. Java 추천 엔진은 별도 터미널에서 `npm run java:server`로 실행할 수 있다.
 
 `npm run dev`는 Node 기반 브라우저 데모다. MySQL 연동을 검토할 때는 위 Tomcat 실행을 사용한다.
 
@@ -95,21 +95,21 @@ npm run dev:tomcat -- "C:/ssafy/apache-tomcat-11.0.27"
 - 일정 스냅샷과 방문 장소를 하나의 트랜잭션으로 저장한다.
 - 회원 삭제 시 관련 취향·일정·토큰을 연쇄 삭제한다.
 
-DDL: [schema.sql](web-backend/src/main/resources/db/schema.sql)
+DDL: [schema.sql](01-backend/src/main/resources/db/schema.sql)
 
 ## 검증
 
 ```powershell
 npm run check
 npm run test:db-adapter
-.\scripts\test-db.ps1
-python -X utf8 scripts/verify-media.py
+.\04-scripts\test-db.ps1
+python -X utf8 04-scripts/verify-media.py
 ```
 
 실제 Tomcat HTTP·재시작 검증은 별도 포트에서 수행한다.
 
 ```powershell
-python -X utf8 web-backend/qa/live-db-flow.py --tomcat-home "C:/ssafy/apache-tomcat-11.0.27" --port 18081
+python -X utf8 01-backend/qa/live-db-flow.py --tomcat-home "C:/ssafy/apache-tomcat-11.0.27" --port 18081
 ```
 
 2026-11-06 확인 결과:
@@ -126,12 +126,12 @@ python -X utf8 web-backend/qa/live-db-flow.py --tomcat-home "C:/ssafy/apache-tom
 
 | 경로 | 역할 |
 |---|---|
-| `web-backend/src/main/java/` | Controller, Service, Repository, 모델·보안 |
-| `web-backend/src/main/webapp/WEB-INF/views/` | 실제 Tomcat JSP 화면 |
-| `web-backend/src/main/resources/db/` | DB 스키마 |
-| `js/`, `css/`, `assets/` | 화면과 WAR가 공유하는 자산 |
-| `algorithm-java/` | Java 추천 엔진 |
-| `scripts/` | 실행·DB 초기화·검증 도구 |
-| `tests/`, `web-backend/src/test/`, `web-backend/qa/` | 회귀·JDBC·HTTP 테스트 |
+| `01-backend/src/main/java/` | Controller, Service, Repository, 모델·보안 |
+| `01-backend/src/main/webapp/WEB-INF/views/` | 실제 Tomcat JSP 화면 |
+| `01-backend/src/main/resources/db/` | DB 스키마 |
+| `02-frontend/js/`, `02-frontend/css/`, `02-frontend/assets/` | 화면과 WAR가 공유하는 자산 |
+| `03-algorithm/` | Java 추천 엔진 |
+| `04-scripts/` | 실행·DB 초기화·검증 도구 |
+| `05-tests/`, `01-backend/src/test/`, `01-backend/qa/` | 회귀·JDBC·HTTP 테스트 |
 
-이미지 출처는 [사진 출처](assets/images/photos/credits.htm), 글꼴 라이선스는 [OFL.txt](assets/vendor/fonts/OFL.txt)에 명시했다.
+이미지 출처는 [사진 출처](02-frontend/assets/images/photos/credits.htm), 글꼴 라이선스는 [OFL.txt](02-frontend/assets/vendor/fonts/OFL.txt)에 명시했다.

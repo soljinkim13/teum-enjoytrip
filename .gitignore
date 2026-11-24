@@ -1,18 +1,18 @@
-js/config/keys.local.js
+02-frontend/js/config/keys.local.js
 .env.local
 .DS_Store
 
-web-backend/target/
-web-backend/.settings/
-web-backend/.classpath
-web-backend/.project
+01-backend/target/
+01-backend/.settings/
+01-backend/.classpath
+01-backend/.project
 
 # API keys: keep private
 .env*
 !.env.example
 **/keys.local.js
 
-algorithm-java/build/
+03-algorithm/build/
 node_modules/
 __pycache__/
 *.pyc
@@ -21,5 +21,5 @@ __pycache__/
 
 # Local project notes and demo artifacts
 /docs/
-assets/demo/
-web-backend/src/main/webapp/assets/demo/
+02-frontend/assets/demo/
+01-backend/src/main/webapp/assets/demo/

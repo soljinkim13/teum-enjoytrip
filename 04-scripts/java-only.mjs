@@ -1,0 +1,15 @@
+import { spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const base = join(root,'03-algorithm');
+await mkdir(join(base,'build'),{recursive:true});
+const sourceFiles = ['Json.java','OptimizationEngine.java','AlgorithmServer.java','AlgorithmSelfTest.java','AlgorithmComparison.java'];
+const compile=spawn('javac',['-encoding','UTF-8','-d','build',...sourceFiles.map(f=>'src/'+f)],{cwd:base,stdio:'inherit'});
+const code=await new Promise((resolve,reject)=>{compile.on('error',reject);compile.on('exit',resolve);});
+if(code!==0)process.exit(code||1);
+const child=spawn('java',['-cp','build','AlgorithmServer'],{cwd:base,stdio:'inherit'});
+child.on('error',e=>{console.error(e.message);process.exitCode=1;});
+process.on('SIGINT',()=>child.kill('SIGTERM'));
+process.on('SIGTERM',()=>child.kill('SIGTERM'));
